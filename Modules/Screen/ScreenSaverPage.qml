@@ -14,7 +14,7 @@ QPage {
             anchors.fill: parent
             anchors.leftMargin: 30
             anchors.rightMargin: 30
-            spacing: 20
+            spacing: 6
             QOptionItem {
                 name: qsTr("Start After")
                 onClicked: control.mainStackView.push(startAfterPage)
@@ -35,12 +35,14 @@ QPage {
                     }
                 }
             }
-            QCategoryItem {
-                text: qsTr("Screen Saver")
-            }
             QComboBox {
+                spacing: 4
+                onHeightChanged: if (height > 416) height = 416
                 Layout.fillWidth: true
-                Layout.fillHeight: true
+                Layout.preferredHeight: 416
+                Layout.minimumHeight: 416
+                Layout.maximumHeight: 416
+                clip: true
                 model: ListModel {
                     ListElement {
                         text: qsTr("Analog Clock")
@@ -53,6 +55,14 @@ QPage {
                     ListElement {
                         text: qsTr("Flip Clock")
                         value: Screen.FlipClockSaver
+                    }
+                    ListElement {
+                        text: "Twilight"
+                        value: 3
+                    }
+                    ListElement {
+                        text: "Рассвет"
+                        value: 4
                     }
                 }
                 currentValue: screenManager.screenSaver

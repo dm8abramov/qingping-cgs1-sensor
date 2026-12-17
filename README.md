@@ -12,6 +12,10 @@
 | Работа датчиков | [AirDataController](native/AirDataController.cpp), [AirDataRunner](native/AirDataRunner.cpp) |
 | MQTT и сеть | [MqttService](native/MqttService.cpp), [MqttRunner](native/MqttRunner.cpp), [WiFiRunner](native/WiFiRunner.cpp) |
 
+## Заставки
+
+В меню Screen Saver появились Twilight (3) и «Рассвет» (4). Три заводские заставки сохранены. Обе новые заставки находятся в [ScreenSaverPage.qml](ScreenSaver/ScreenSaverPage.qml). Время, погоду и показания они получают из моделей SnowApp.
+
 ## Сборка
 
 Нужны Python 3.11+ и оригинальный исполняемый файл SnowApp именно от 4.1.8_0287. Его SHA-256 равен `a39016531620a874668ee322f0e976f48e47943742c54c8a7291b9e830c91abb`. Внешняя проверка ping отключена в WiFiRunner. Локальные и облачные подключения сохранены.
