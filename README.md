@@ -30,7 +30,7 @@ python3 -B build.py --verify
 | [src/patches/](src/patches) | Замены машинного кода для Wi-Fi и MQTT |
 | [tools/](tools) | Упаковка ресурсов, генерация патчей, декомпиляция и чтение датчиков |
 | [tests/](tests) | Проверки сборки, интерфейса, ARM-кода и кадров датчиков |
-| [docs/](docs) | [Архитектура](docs/ARCHITECTURE.md), [сборка и тесты](docs/BUILD.md), [MQTT](docs/MQTT.md), [сеть](docs/NETWORK.md), [датчики](docs/SENSORS.md) и [компенсация нагрева](docs/TEMPERATURE.md) |
+| [docs/](docs) | [Архитектура](docs/ARCHITECTURE.md), [сборка и тесты](docs/BUILD.md), [MQTT](docs/MQTT.md), [сеть](docs/NETWORK.md), [датчики](docs/SENSORS.md), [компенсация нагрева](docs/TEMPERATURE.md) и [коррекция PM2.5 и TVOC](docs/PM25-TVOC.md) |
 | `local/`, `build/` | Локальные материалы и результаты сборки. Оба каталога исключены из Git |
 
 ## Как менять интерфейс

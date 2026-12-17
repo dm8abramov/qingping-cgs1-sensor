@@ -41,6 +41,7 @@ python3 -B tests/mqtt/test_page.py
 python3 -B tests/mqtt/test_arm.py build/current/SnowApp
 cc -std=c11 -O2 -Wall -Wextra -Werror -Itools/sensors tests/sensors/test_frames.c -o build/test_frames
 build/test_frames < tests/sensors/frames.txt
+python3 -B tests/sensors/test_corrections.py --arm
 ```
 
 ## Побайтовое сравнение полных сборок
