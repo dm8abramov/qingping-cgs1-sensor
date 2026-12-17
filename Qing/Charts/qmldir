@@ -1,0 +1,5 @@
+Module Qing.Charts
+QDailyChart         1.0 QDailyChart.qml
+QHourlyChart        1.0 QHourlyChart.qml
+QSpot               1.0 QSpot.qml
+QDailyItem          1.0 QDailyItem.qml

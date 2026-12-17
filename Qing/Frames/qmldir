@@ -1,0 +1,19 @@
+Module Qing.Frames
+QPage               1.0 QPage.qml
+QOptionItem         1.0 QOptionItem.qml
+QBlankItem          1.0 QBlankItem.qml
+QCategoryItem       1.0 QCategoryItem.qml
+QNoticeItem         1.0 QNoticeItem.qml
+QCheckItem          1.0 QCheckItem.qml
+QComboBox           1.0 QComboBox.qml
+QMsgPage            1.0 QMsgPage.qml
+QStackView          1.0 QStackView.qml
+QTipBar             1.0 QTipBar.qml
+QCard               1.0 QCard.qml
+QAboutPage          1.0 QAboutPage.qml
+QGuideTable         1.0 QGuideTable.qml
+QAppPage            1.0 ./App/QAppPage.qml
+QConfirmPage        1.0 QConfirmPage.qml
+QMessagePage        1.0 QMessagePage.qml
+QTimerSchedule      1.0 ./TimerSchedule/QTimerSchedule.qml
+QChildPage          1.0 QChildPage.qml

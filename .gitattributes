@@ -1,0 +1,9 @@
+# Byte-for-byte round trip of on-device resources, including original line endings.
+*.qml -text
+*.js -text
+qmldir -text
+qtquickcontrols2.conf -text
+assets/** -text
+*.qm binary
+*.png binary
+*.jpg binary
