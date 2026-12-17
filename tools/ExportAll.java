@@ -19,7 +19,26 @@ public class ExportAll extends GhidraScript {
         dc.toggleCCode(true);
         dc.toggleSyntaxTree(false);
         try (BufferedWriter index = Files.newBufferedWriter(out.resolve("index.tsv"), StandardCharsets.UTF_8)) {
-            if (args.length > 1) {
+            if (args.length > 1 && args[1].equals("mqtt")) {
+                // Use a read-only Ghidra project. Each line contains a VA and two byte strings.
+                for (String line : Files.readAllLines(Path.of(args[2]))) {
+                    String[] fields = line.split(" ");
+                    long va = Long.decode(fields[0]);
+                    var at = toAddr(va);
+                    byte[] data = HexFormat.of().parseHex(fields[2]);
+                    var before = new byte[data.length];
+                    mem.getBytes(at, before);
+                    if (!HexFormat.of().formatHex(before).equals(fields[1]))
+                        throw new Exception("wrong input at " + at);
+                    clearListing(at, at.add(data.length - 1));
+                    mem.setBytes(at, data);
+                    if (va != 0x2bbeac) {
+                        disassemble(at);
+                        if (va == 0x2479a0)
+                            for (int i=0; i<3; ++i) disassemble(at.add(4 + i*20));
+                    }
+                }
+            } else if (args.length > 1) {
                 if (!"no-ping".equals(args[1])) throw new Exception("unknown variant");
                 var check = new byte[4];
                 mem.getBytes(toAddr(0x208584), check);
@@ -36,7 +55,11 @@ public class ExportAll extends GhidraScript {
                 var addr=f.getEntryPoint();
                 var block=mem.getBlock(addr);
                 if (f.isExternal() || block==null || !block.isExecute()) continue;
-                if (args.length>1 && addr.getOffset()!=0x208420) continue;
+                if (args.length>1 && addr.getOffset()!=0x208420) {
+                    if (!args[1].equals("mqtt")) continue;
+                    long entry=addr.getOffset();
+                    if (entry!=0x2479a0 && entry!=0x249080 && entry!=0x24d6d8 && entry!=0x251128 && entry!=0x2549f8) continue;
+                }
                 String id=String.format("%08x", addr.getOffset());
                 String status="ok";
                 Path dest=out.resolve(id+".c");

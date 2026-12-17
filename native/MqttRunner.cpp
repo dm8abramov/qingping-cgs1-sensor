@@ -2276,123 +2276,9 @@ LAB_00246850:
 }
 
 // 0x002479a0  MqttRunner::requestMqttInfo()
-void MqttRunner::requestMqttInfo(int param_1)
+void MqttRunner::requestMqttInfo(void)
 
 {
-  bool bVar1;
-  char *pcVar2;
-  int iVar3;
-  char *pcVar4;
-  undefined4 uVar5;
-  undefined4 in_stack_ffffff80;
-  undefined2 uVar6;
-  undefined4 local_70;
-  undefined1 auStack_6c [4];
-  int *local_68;
-  undefined1 auStack_64 [4];
-  undefined1 auStack_60 [4];
-  int *local_5c;
-  undefined1 auStack_58 [4];
-  int *local_54;
-  undefined1 auStack_50 [8];
-  undefined4 local_48 [2];
-  undefined4 local_40;
-  undefined1 auStack_3c [4];
-  undefined4 local_38 [2];
-  undefined4 local_30;
-  undefined4 local_2c;
-
-  uVar6 = (undefined2)((uint)in_stack_ffffff80 >> 0x10);
-  QJsonObject::QJsonObject(auStack_50);
-  local_40 = QString::fromAscii_helper(DAT_00247d9c + 0x2479c8,4);
-  local_30 = 0;
-  local_2c = 3;
-  QString::fromUtf8_helper(&local_54,DAT_00247da0 + 0x2479e8,2);
-  QJsonValue::stringDataFromQStringHelper(local_38,&local_54);
-  QString::~QString(&local_54);
-  QJsonObject::insert(local_48,auStack_50,&local_40,local_38);
-  QJsonValue::~QJsonValue(local_38);
-  QString::~QString(&local_40);
-  QJsonDocument::QJsonDocument(auStack_6c,auStack_50);
-  QJsonDocument::toJson(&local_68,auStack_6c,1);
-  pcVar2 = (char *)((int)local_68 + local_68[3]);
-  if (pcVar2 == (char *)0x0) {
-    iVar3 = 0;
-  }
-  else {
-    iVar3 = 0;
-    if (local_68[1] != 0) {
-      if (*(char *)((int)local_68 + local_68[3]) == '\0') {
-        iVar3 = 0;
-      }
-      else {
-        pcVar4 = pcVar2;
-        do {
-          pcVar4 = pcVar4 + 1;
-          iVar3 = (int)pcVar4 - (int)pcVar2;
-          if (pcVar4 == pcVar2 + local_68[1]) break;
-        } while (*pcVar4 != '\0');
-      }
-    }
-  }
-  local_70 = QString::fromAscii_helper(pcVar2,iVar3);
-  if (*local_68 == 0) {
-LAB_00247c9c:
-    QArrayData::deallocate(local_68,1,4);
-  }
-  else if (*local_68 != -1) {
-    DataMemoryBarrier(0xf);
-    do {
-      iVar3 = *local_68;
-      bVar1 = (bool)hasExclusiveAccess(local_68);
-    } while (!bVar1);
-    *local_68 = iVar3 + -1;
-    DataMemoryBarrier(0xf);
-    if (iVar3 + -1 == 0) goto LAB_00247c9c;
-  }
-  QJsonDocument::~QJsonDocument(auStack_6c);
-  local_54 = *(int **)(DAT_00247da4 + 0x247b04);
-  if (1 < *local_54 + 1U) {
-    DataMemoryBarrier(0xf);
-    do {
-      bVar1 = (bool)hasExclusiveAccess(local_54);
-    } while (!bVar1);
-    *local_54 = *local_54 + 1;
-    DataMemoryBarrier(0xf);
-  }
-  local_48[0] = QString::fromAscii_helper(DAT_00247da8 + 0x247c18,0xf);
-  LOG::LOG(&local_40,&local_54,local_48);
-  local_38[0] = QString::fromAscii_helper(DAT_00247dac + 0x247b68,0x1f);
-  QString::arg(auStack_64,local_38,param_1 + 0x5c,0,CONCAT22(uVar6,0x20));
-  QString::arg(auStack_60,auStack_64,&local_70,0,0x20);
-  LOG::info(&local_40,auStack_60);
-  QString::~QString(auStack_60);
-  QString::~QString(auStack_64);
-  QString::~QString(local_38);
-  QString::~QString(auStack_3c);
-  QString::~QString(&local_40);
-  QString::~QString(local_48);
-  QString::~QString(&local_54);
-  uVar5 = *(undefined4 *)(param_1 + 8);
-  QMqttTopicName::QMqttTopicName(auStack_58,param_1 + 0x74);
-  QString::toLatin1_helper(&local_5c,&local_70);
-  QMqttClient::publish(uVar5,auStack_58,&local_5c,2,0);
-  if (*local_5c != 0) {
-    if (*local_5c == -1) goto LAB_00247c7c;
-    DataMemoryBarrier(0xf);
-    do {
-      iVar3 = *local_5c;
-      bVar1 = (bool)hasExclusiveAccess(local_5c);
-    } while (!bVar1);
-    *local_5c = iVar3 + -1;
-    DataMemoryBarrier(0xf);
-    if (iVar3 + -1 != 0) goto LAB_00247c7c;
-  }
-  QArrayData::deallocate(local_5c,1,4);
-LAB_00247c7c:
-  QMqttTopicName::~QMqttTopicName(auStack_58);
-  QString::~QString(&local_70);
-  QJsonObject::~QJsonObject(auStack_50);
   return;
 }
 
@@ -3067,8 +2953,7 @@ void MqttRunner::startWork(int param_1)
   uVar2 = CONCAT22((short)((uint)uVar2 >> 0x10),0x20);
   QString::arg(auStack_34,&local_38,param_1 + 0x68,0,uVar2);
   uVar3 = (undefined2)((uint)uVar2 >> 0x10);
-  LOG::info(auStack_30,auStack_34);
-  QString::~QString(auStack_34);
+  QString::~QString(auStack_34,auStack_34);
   QString::~QString(&local_38);
   QString::~QString(&local_3c);
   QString::~QString(auStack_2c);
@@ -5622,21 +5507,7 @@ void MqttRunner::subscriptionMessageReceived(int param_1,undefined4 param_2)
   int *local_630;
   undefined1 auStack_62c [4];
   int *local_628;
-  undefined1 auStack_624 [4];
-  undefined1 auStack_620 [4];
-  int *local_61c;
-  undefined1 auStack_618 [4];
-  undefined1 auStack_614 [4];
-  undefined1 auStack_610 [4];
-  int *local_60c;
-  undefined1 auStack_608 [4];
-  int *local_604;
-  undefined1 auStack_600 [4];
-  int *local_5fc;
-  undefined1 auStack_5f8 [4];
-  int *local_5f4;
-  undefined1 auStack_5f0 [4];
-  int *local_5ec;
+  undefined1 auStack_624 [60];
   undefined1 auStack_5e8 [4];
   undefined1 auStack_5e4 [4];
   undefined1 auStack_5e0 [4];
@@ -5808,15 +5679,7 @@ void MqttRunner::subscriptionMessageReceived(int param_1,undefined4 param_2)
   undefined1 auStack_2d8 [16];
   undefined1 auStack_2c8 [16];
   undefined1 auStack_2b8 [16];
-  undefined1 auStack_2a8 [16];
-  undefined1 auStack_298 [16];
-  undefined1 auStack_288 [16];
-  undefined1 auStack_278 [16];
-  undefined1 auStack_268 [16];
-  undefined1 auStack_258 [16];
-  undefined1 auStack_248 [16];
-  undefined1 auStack_238 [16];
-  undefined1 auStack_228 [16];
+  undefined1 auStack_2a8 [144];
   undefined1 auStack_218 [16];
   undefined1 auStack_208 [16];
   undefined1 auStack_1f8 [16];
@@ -5912,8 +5775,7 @@ void MqttRunner::subscriptionMessageReceived(int param_1,undefined4 param_2)
   uVar12 = CONCAT22((short)((uint)uVar12 >> 0x10),0x20);
   QString::arg(auStack_68c,auStack_690,&local_694,0,uVar12);
   uVar14 = (undefined2)((uint)uVar12 >> 0x10);
-  LOG::info(auStack_3f0,auStack_68c);
-  QString::~QString(auStack_68c);
+  QString::~QString(auStack_68c,auStack_68c);
   QString::~QString(auStack_690);
   QString::~QString(&local_48);
   QString::~QString(auStack_3ec);
@@ -5970,473 +5832,415 @@ void MqttRunner::subscriptionMessageReceived(int param_1,undefined4 param_2)
       QString::~QString(auStack_668);
       iVar6 = QString::toInt(auStack_348,0,10);
       if (iVar6 == 0x10) {
-        local_a8 = *(int **)(iVar9 + DAT_0024df5c);
-        local_a0 = local_a8;
-        local_9c = local_a8;
-        local_98 = local_a8;
-        local_94 = local_a8;
-        local_90[0] = local_a8;
-        local_88 = local_a8;
-        local_80 = local_a8;
-        local_7c = local_a8;
-        local_78 = local_a8;
-        local_74 = local_a8;
-        local_70[0] = local_a8;
-        QString::QString(auStack_664,DAT_0024df60 + 0x24e010);
-        iVar9 = QJsonObject::contains(auStack_3f0,auStack_664);
-        QString::~QString(auStack_664);
-        if (iVar9 != 0) {
-          QString::QString(auStack_660,DAT_0024df64 + 0x24e074);
-          QJsonObject::value(auStack_328,auStack_3f0,auStack_660);
-          QJsonValue::toObject(&local_48,auStack_328);
-          QJsonValue::~QJsonValue(auStack_328);
-          QString::~QString(auStack_660);
-          QString::QString(auStack_65c,DAT_0024df68 + 0x24e0b8);
-          QJsonObject::value(auStack_318,&local_48,auStack_65c);
-          QJsonValue::toString(&local_658,auStack_318);
-          piVar1 = local_658;
-          local_658 = local_a8;
-          local_a8 = piVar1;
-          QString::~QString(&local_658);
-          QJsonValue::~QJsonValue(auStack_318);
-          QString::~QString(auStack_65c);
-          QString::QString(auStack_654,DAT_0024df6c + 0x24e118);
-          QJsonObject::value(auStack_308,&local_48,auStack_654);
-          QJsonValue::toString(auStack_650,auStack_308);
-          local_a4 = (int *)QString::toInt(auStack_650,0,10);
-          QString::~QString(auStack_650);
-          QJsonValue::~QJsonValue(auStack_308);
-          QString::~QString(auStack_654);
-          QString::QString(auStack_64c,DAT_0024df70 + 0x24e17c);
-          QJsonObject::value(auStack_2f8,&local_48,auStack_64c);
-          QJsonValue::toString(&local_648,auStack_2f8);
-          piVar1 = local_648;
-          local_648 = local_a0;
-          local_a0 = piVar1;
-          QString::~QString(&local_648);
-          QJsonValue::~QJsonValue(auStack_2f8);
-          QString::~QString(auStack_64c);
-          QString::QString(auStack_644,DAT_0024df74 + 0x24e1dc);
-          QJsonObject::value(auStack_2e8,&local_48,auStack_644);
-          QJsonValue::toString(&local_640,auStack_2e8);
-          piVar1 = local_640;
-          local_640 = local_9c;
-          local_9c = piVar1;
-          QString::~QString(&local_640);
-          QJsonValue::~QJsonValue(auStack_2e8);
-          QString::~QString(auStack_644);
-          QString::QString(auStack_63c,DAT_0024df78 + 0x24e23c);
-          QJsonObject::value(auStack_2d8,&local_48,auStack_63c);
-          QJsonValue::toString(&local_638,auStack_2d8);
-          piVar1 = local_638;
-          local_638 = local_98;
-          local_98 = piVar1;
-          QString::~QString(&local_638);
-          QJsonValue::~QJsonValue(auStack_2d8);
-          QString::~QString(auStack_63c);
-          QString::QString(auStack_634,DAT_0024df7c + 0x24e2a0);
-          QJsonObject::value(auStack_2c8,&local_48,auStack_634);
-          QJsonValue::toString(&local_630,auStack_2c8);
-          piVar1 = local_630;
-          local_630 = local_94;
-          local_94 = piVar1;
-          QString::~QString(&local_630);
-          QJsonValue::~QJsonValue(auStack_2c8);
-          QString::~QString(auStack_634);
-          QString::QString(auStack_62c,DAT_0024df80 + 0x24e304);
-          QJsonObject::value(auStack_2b8,&local_48,auStack_62c);
-          QJsonValue::toString(&local_628,auStack_2b8);
-          piVar1 = local_628;
-          local_628 = local_90[0];
-          local_90[0] = piVar1;
-          QString::~QString(&local_628);
-          QJsonValue::~QJsonValue(auStack_2b8);
-          QString::~QString(auStack_62c);
-          QJsonObject::~QJsonObject(&local_48);
+        if (*(int *)(param_1 + 0xc4) == 0) {
+          local_a8 = *(int **)(iVar9 + DAT_0024df5c);
+          local_a0 = local_a8;
+          local_9c = local_a8;
+          local_98 = local_a8;
+          local_94 = local_a8;
+          local_90[0] = local_a8;
+          local_88 = local_a8;
+          local_80 = local_a8;
+          local_7c = local_a8;
+          local_78 = local_a8;
+          local_74 = local_a8;
+          local_70[0] = local_a8;
+          QString::QString(auStack_664,DAT_0024df60 + 0x24e010);
+          iVar9 = QJsonObject::contains(auStack_3f0,auStack_664);
+          QString::~QString(auStack_664);
+          if (iVar9 != 0) {
+            QString::QString(auStack_660,DAT_0024df64 + 0x24e074);
+            QJsonObject::value(auStack_328,auStack_3f0,auStack_660);
+            QJsonValue::toObject(&local_48,auStack_328);
+            QJsonValue::~QJsonValue(auStack_328);
+            QString::~QString(auStack_660);
+            QString::QString(auStack_65c,DAT_0024df68 + 0x24e0b8);
+            QJsonObject::value(auStack_318,&local_48,auStack_65c);
+            QJsonValue::toString(&local_658,auStack_318);
+            piVar1 = local_658;
+            local_658 = local_a8;
+            local_a8 = piVar1;
+            QString::~QString(&local_658);
+            QJsonValue::~QJsonValue(auStack_318);
+            QString::~QString(auStack_65c);
+            QString::QString(auStack_654,DAT_0024df6c + 0x24e118);
+            QJsonObject::value(auStack_308,&local_48,auStack_654);
+            QJsonValue::toString(auStack_650,auStack_308);
+            local_a4 = (int *)QString::toInt(auStack_650,0,10);
+            QString::~QString(auStack_650);
+            QJsonValue::~QJsonValue(auStack_308);
+            QString::~QString(auStack_654);
+            QString::QString(auStack_64c,DAT_0024df70 + 0x24e17c);
+            QJsonObject::value(auStack_2f8,&local_48,auStack_64c);
+            QJsonValue::toString(&local_648,auStack_2f8);
+            piVar1 = local_648;
+            local_648 = local_a0;
+            local_a0 = piVar1;
+            QString::~QString(&local_648);
+            QJsonValue::~QJsonValue(auStack_2f8);
+            QString::~QString(auStack_64c);
+            QString::QString(auStack_644,DAT_0024df74 + 0x24e1dc);
+            QJsonObject::value(auStack_2e8,&local_48,auStack_644);
+            QJsonValue::toString(&local_640,auStack_2e8);
+            piVar1 = local_640;
+            local_640 = local_9c;
+            local_9c = piVar1;
+            QString::~QString(&local_640);
+            QJsonValue::~QJsonValue(auStack_2e8);
+            QString::~QString(auStack_644);
+            QString::QString(auStack_63c,DAT_0024df78 + 0x24e23c);
+            QJsonObject::value(auStack_2d8,&local_48,auStack_63c);
+            QJsonValue::toString(&local_638,auStack_2d8);
+            piVar1 = local_638;
+            local_638 = local_98;
+            local_98 = piVar1;
+            QString::~QString(&local_638);
+            QJsonValue::~QJsonValue(auStack_2d8);
+            QString::~QString(auStack_63c);
+            QString::QString(auStack_634,DAT_0024df7c + 0x24e2a0);
+            QJsonObject::value(auStack_2c8,&local_48,auStack_634);
+            QJsonValue::toString(&local_630,auStack_2c8);
+            piVar1 = local_630;
+            local_630 = local_94;
+            local_94 = piVar1;
+            QString::~QString(&local_630);
+            QJsonValue::~QJsonValue(auStack_2c8);
+            QString::~QString(auStack_634);
+            QString::QString(auStack_62c,DAT_0024df80 + 0x24e304);
+            QJsonObject::value(auStack_2b8,&local_48,auStack_62c);
+            QJsonValue::toString(&local_628,auStack_2b8);
+            piVar1 = local_628;
+            local_628 = local_90[0];
+            local_90[0] = piVar1;
+            QString::~QString(&local_628);
+            QJsonValue::~QJsonValue(auStack_2b8);
+            QString::~QString(auStack_62c);
+            QJsonObject::~QJsonObject(&local_48);
+          }
+          QString::QString(auStack_624,DAT_0024df84 + 0x24e36c);
+          QJsonObject::value(auStack_2a8,auStack_3f0,auStack_624);
+          QJsonValue::toArray(auStack_b8,auStack_2a8);
+          QJsonValue::~QJsonValue(auStack_2a8);
+          QString::~QString(auStack_624);
+          QJsonArray::size(auStack_b8);
+          local_68 = local_a8;
+          QtPrivate::RefCount::ref();
+          local_64 = local_a4;
+          local_60 = local_a0;
+          QtPrivate::RefCount::ref();
+          local_5c = local_9c;
+          QtPrivate::RefCount::ref();
+          local_58 = local_98;
+          QtPrivate::RefCount::ref();
+          local_54 = local_94;
+          QtPrivate::RefCount::ref();
+          local_50[0] = local_90[0];
+          QtPrivate::RefCount::ref();
+          local_48 = local_88;
+          QtPrivate::RefCount::ref();
+          local_44 = local_84;
+          local_40 = local_80;
+          QtPrivate::RefCount::ref();
+          local_3c = local_7c;
+          QtPrivate::RefCount::ref();
+          local_38 = local_78;
+          QtPrivate::RefCount::ref();
+          local_34 = local_74;
+          QtPrivate::RefCount::ref();
+          local_30[0] = local_70[0];
+          QtPrivate::RefCount::ref();
+          MqttRunner::updateConnectionConfig(param_1,&local_68,&local_48)
+          ;
+          QString::~QString(local_30);
+          QString::~QString(&local_34);
+          QString::~QString(&local_38);
+          QString::~QString(&local_3c);
+          QString::~QString(&local_40);
+          QString::~QString(&local_48);
+          QString::~QString(local_50);
+          QString::~QString(&local_54);
+          QString::~QString(&local_58);
+          QString::~QString(&local_5c);
+          QString::~QString(&local_60);
+          QString::~QString(&local_68);
+          QJsonArray::~QJsonArray(auStack_b8);
+          QString::~QString(local_70);
+          QString::~QString(&local_74);
+          QString::~QString(&local_78);
+          QString::~QString(&local_7c);
+          QString::~QString(&local_80);
+          QString::~QString(&local_88);
+          QString::~QString(local_90);
+          QString::~QString(&local_94);
+          QString::~QString(&local_98);
+          QString::~QString(&local_9c);
+          QString::~QString(&local_a0);
+          QString::~QString(&local_a8);
         }
-        QString::QString(auStack_624,DAT_0024df84 + 0x24e36c);
-        QJsonObject::value(auStack_2a8,auStack_3f0,auStack_624);
-        QJsonValue::toArray(auStack_b8,auStack_2a8);
-        QJsonValue::~QJsonValue(auStack_2a8);
-        QString::~QString(auStack_624);
-        iVar9 = QJsonArray::size(auStack_b8);
-        if (0 < iVar9) {
-          QJsonArray::at(auStack_298,auStack_b8,0);
-          QJsonValue::toObject(&local_48,auStack_298);
-          QJsonValue::~QJsonValue(auStack_298);
-          QString::QString(auStack_620,DAT_0024df88 + 0x24e3fc);
-          QJsonObject::value(auStack_288,&local_48,auStack_620);
-          QJsonValue::toString(&local_61c,auStack_288);
-          piVar1 = local_61c;
-          local_61c = local_88;
-          local_88 = piVar1;
-          QString::~QString(&local_61c);
-          QJsonValue::~QJsonValue(auStack_288);
-          QString::~QString(auStack_620);
-          QString::QString(auStack_618,DAT_0024df8c + 0x24e460);
-          QJsonObject::value(auStack_278,&local_48,auStack_618);
-          QJsonValue::toString(auStack_614,auStack_278);
-          local_84 = QString::toInt(auStack_614,0,10);
-          QString::~QString(auStack_614);
-          QJsonValue::~QJsonValue(auStack_278);
-          QString::~QString(auStack_618);
-          QString::QString(auStack_610,DAT_0024df90 + 0x24e4d0);
-          QJsonObject::value(auStack_268,&local_48,auStack_610);
-          QJsonValue::toString(&local_60c,auStack_268);
-          piVar1 = local_60c;
-          local_60c = local_80;
-          local_80 = piVar1;
-          QString::~QString(&local_60c);
-          QJsonValue::~QJsonValue(auStack_268);
-          QString::~QString(auStack_610);
-          QString::QString(auStack_608,DAT_0024df94 + 0x24e534);
-          QJsonObject::value(auStack_258,&local_48,auStack_608);
-          QJsonValue::toString(&local_604,auStack_258);
-          piVar1 = local_604;
-          local_604 = local_7c;
-          local_7c = piVar1;
-          QString::~QString(&local_604);
-          QJsonValue::~QJsonValue(auStack_258);
-          QString::~QString(auStack_608);
-          QString::QString(auStack_600,DAT_0024df98 + 0x24e5a4);
-          QJsonObject::value(auStack_248,&local_48,auStack_600);
-          QJsonValue::toString(&local_5fc,auStack_248);
-          piVar1 = local_5fc;
-          local_5fc = local_78;
-          local_78 = piVar1;
-          QString::~QString(&local_5fc);
-          QJsonValue::~QJsonValue(auStack_248);
-          QString::~QString(auStack_600);
-          QString::QString(auStack_5f8,DAT_0024df9c + 0x24e608);
-          QJsonObject::value(auStack_238,&local_48,auStack_5f8);
-          QJsonValue::toString(&local_5f4,auStack_238);
-          piVar1 = local_5f4;
-          local_5f4 = local_74;
-          local_74 = piVar1;
-          QString::~QString(&local_5f4);
-          QJsonValue::~QJsonValue(auStack_238);
-          QString::~QString(auStack_5f8);
-          QString::QString(auStack_5f0,DAT_0024dfa0 + 0x24e678);
-          QJsonObject::value(auStack_228,&local_48,auStack_5f0);
-          QJsonValue::toString(&local_5ec,auStack_228);
-          piVar1 = local_5ec;
-          local_5ec = local_70[0];
-          local_70[0] = piVar1;
-          QString::~QString(&local_5ec);
-          QJsonValue::~QJsonValue(auStack_228);
-          QString::~QString(auStack_5f0);
-          QJsonObject::~QJsonObject(&local_48);
-        }
-        local_68 = local_a8;
-        QtPrivate::RefCount::ref();
-        local_64 = local_a4;
-        local_60 = local_a0;
-        QtPrivate::RefCount::ref();
-        local_5c = local_9c;
-        QtPrivate::RefCount::ref();
-        local_58 = local_98;
-        QtPrivate::RefCount::ref();
-        local_54 = local_94;
-        QtPrivate::RefCount::ref();
-        local_50[0] = local_90[0];
-        QtPrivate::RefCount::ref();
-        local_48 = local_88;
-        QtPrivate::RefCount::ref();
-        local_44 = local_84;
-        local_40 = local_80;
-        QtPrivate::RefCount::ref();
-        local_3c = local_7c;
-        QtPrivate::RefCount::ref();
-        local_38 = local_78;
-        QtPrivate::RefCount::ref();
-        local_34 = local_74;
-        QtPrivate::RefCount::ref();
-        local_30[0] = local_70[0];
-        QtPrivate::RefCount::ref();
-        MqttRunner::updateConnectionConfig(param_1,&local_68,&local_48);
-        QString::~QString(local_30);
-        QString::~QString(&local_34);
-        QString::~QString(&local_38);
-        QString::~QString(&local_3c);
-        QString::~QString(&local_40);
-        QString::~QString(&local_48);
-        QString::~QString(local_50);
-        QString::~QString(&local_54);
-        QString::~QString(&local_58);
-        QString::~QString(&local_5c);
-        QString::~QString(&local_60);
-        QString::~QString(&local_68);
-        QJsonArray::~QJsonArray(auStack_b8);
-        QString::~QString(local_70);
-        QString::~QString(&local_74);
-        QString::~QString(&local_78);
-        QString::~QString(&local_7c);
-        QString::~QString(&local_80);
-        QString::~QString(&local_88);
-        QString::~QString(local_90);
-        QString::~QString(&local_94);
-        QString::~QString(&local_98);
-        QString::~QString(&local_9c);
-        QString::~QString(&local_a0);
-        QString::~QString(&local_a8);
       }
       else {
         iVar6 = QString::toInt(auStack_348,0,10);
         if (iVar6 == 0xc) {
-          QString::QString(auStack_5e8,DAT_0024dfa4 + 0x24e8b0);
-          QJsonObject::value(auStack_218,auStack_3f0,auStack_5e8);
-          QJsonValue::toString(auStack_5e4,auStack_218);
-          iVar9 = QString::toInt(auStack_5e4,0,10);
-          QString::~QString(auStack_5e4);
-          QJsonValue::~QJsonValue(auStack_218);
-          QString::~QString(auStack_5e8);
-          QString::QString(auStack_5e0,DAT_0024dfa8 + 0x24e91c);
-          QJsonObject::value(auStack_208,auStack_3f0,auStack_5e0);
-          QJsonValue::toString(auStack_5dc,auStack_208);
-          iVar6 = QString::toInt(auStack_5dc,0,10);
-          QString::~QString(auStack_5dc);
-          QJsonValue::~QJsonValue(auStack_208);
-          QString::~QString(auStack_5e0);
-          if (iVar9 < 1 || iVar6 < 1) {
-            local_48 = *(int **)(DAT_0024dfb8 + 0x24eb1c);
-            QtPrivate::RefCount::ref();
-            QString::QString(auStack_5c4,DAT_0024dfbc + 0x24eca4);
-            LOG::LOG(auStack_3d8,&local_48,auStack_5c4);
-            QString::QString(auStack_5c0,DAT_0024dfc0 + 0x24eb60);
-            QString::arg(auStack_5bc,auStack_5c0,iVar10,0,CONCAT22(uVar14,0x20));
-            QString::arg(auStack_5b8,auStack_5bc,iVar9,iVar9 >> 0x1f,0,10,0x20);
-            QString::arg(auStack_5b4,auStack_5b8,iVar6,iVar6 >> 0x1f,0,10,0x20);
-            LOG::error(auStack_3d8,auStack_5b4);
-            QString::~QString(auStack_5b4);
-            QString::~QString(auStack_5b8);
-            QString::~QString(auStack_5bc);
-            QString::~QString(auStack_5c0);
-            QString::~QString(auStack_3d4);
-            QString::~QString(auStack_3d8);
-            QString::~QString(auStack_5c4);
-            QString::~QString(&local_48);
-          }
-          else {
-            local_48 = *(int **)(DAT_0024dfac + 0x24e9a4);
-            QtPrivate::RefCount::ref();
-            QString::QString(auStack_5d8,DAT_0024dfb0 + 0x24eb28);
-            LOG::LOG(auStack_3e0,&local_48,auStack_5d8);
-            QString::QString(auStack_5d4,DAT_0024dfb4 + 0x24e9e4);
-            QString::arg(auStack_5d0,auStack_5d4,iVar10,0,CONCAT22(uVar14,0x20));
-            QString::arg(auStack_5cc,auStack_5d0,iVar9,iVar9 >> 0x1f,0,10,0x20);
-            QString::arg(auStack_5c8,auStack_5cc,iVar6,iVar6 >> 0x1f,0,10,0x20);
-            LOG::info(auStack_3e0,auStack_5c8);
-            QString::~QString(auStack_5c8);
-            QString::~QString(auStack_5cc);
-            QString::~QString(auStack_5d0);
-            QString::~QString(auStack_5d4);
-            QString::~QString(auStack_3dc);
-            QString::~QString(auStack_3e0);
-            QString::~QString(auStack_5d8);
-            QString::~QString(&local_48);
-            QTimer::setInterval(*(undefined4 *)(param_1 + 0x20),iVar9 * 1000);
-            QTimer::setInterval(*(undefined4 *)(param_1 + 0x40),iVar6 * 1000);
-            QTimer::start(*(undefined4 *)(param_1 + 0x40));
-            QTimer::start(*(undefined4 *)(param_1 + 0x20));
-            MqttRunner::syncRealTimeData(param_1);
-            MqttRunner::syncHistoryData(param_1);
+          if (*(int *)(param_1 + 0xc4) == 0) {
+            QString::QString(auStack_5e8,DAT_0024dfa4 + 0x24e8b0);
+            QJsonObject::value(auStack_218,auStack_3f0,auStack_5e8);
+            QJsonValue::toString(auStack_5e4,auStack_218);
+            iVar9 = QString::toInt(auStack_5e4,0,10);
+            QString::~QString(auStack_5e4);
+            QJsonValue::~QJsonValue(auStack_218);
+            QString::~QString(auStack_5e8);
+            QString::QString(auStack_5e0,DAT_0024dfa8 + 0x24e91c);
+            QJsonObject::value(auStack_208,auStack_3f0,auStack_5e0);
+            QJsonValue::toString(auStack_5dc,auStack_208);
+            iVar6 = QString::toInt(auStack_5dc,0,10);
+            QString::~QString(auStack_5dc);
+            QJsonValue::~QJsonValue(auStack_208);
+            QString::~QString(auStack_5e0);
+            if (iVar9 < 1 || iVar6 < 1) {
+              local_48 = *(int **)(DAT_0024dfb8 + 0x24eb1c);
+              QtPrivate::RefCount::ref();
+              QString::QString(auStack_5c4,DAT_0024dfbc + 0x24eca4);
+              LOG::LOG(auStack_3d8,&local_48,auStack_5c4);
+              QString::QString(auStack_5c0,DAT_0024dfc0 + 0x24eb60);
+              QString::arg(auStack_5bc,auStack_5c0,iVar10,0,CONCAT22(uVar14,0x20));
+              QString::arg(auStack_5b8,auStack_5bc,iVar9,iVar9 >> 0x1f,0,10,0x20);
+              QString::arg(auStack_5b4,auStack_5b8,iVar6,iVar6 >> 0x1f,0,10,0x20);
+              LOG::error(auStack_3d8,auStack_5b4);
+              QString::~QString(auStack_5b4);
+              QString::~QString(auStack_5b8);
+              QString::~QString(auStack_5bc);
+              QString::~QString(auStack_5c0);
+              QString::~QString(auStack_3d4);
+              QString::~QString(auStack_3d8);
+              QString::~QString(auStack_5c4);
+              QString::~QString(&local_48);
+            }
+            else {
+              local_48 = *(int **)(DAT_0024dfac + 0x24e9a4);
+              QtPrivate::RefCount::ref();
+              QString::QString(auStack_5d8,DAT_0024dfb0 + 0x24eb28);
+              LOG::LOG(auStack_3e0,&local_48,auStack_5d8);
+              QString::QString(auStack_5d4,DAT_0024dfb4 + 0x24e9e4);
+              QString::arg(auStack_5d0,auStack_5d4,iVar10,0,CONCAT22(uVar14,0x20));
+              QString::arg(auStack_5cc,auStack_5d0,iVar9,iVar9 >> 0x1f,0,10,0x20);
+              QString::arg(auStack_5c8,auStack_5cc,iVar6,iVar6 >> 0x1f,0,10,0x20);
+              LOG::info(auStack_3e0,auStack_5c8);
+              QString::~QString(auStack_5c8);
+              QString::~QString(auStack_5cc);
+              QString::~QString(auStack_5d0);
+              QString::~QString(auStack_5d4);
+              QString::~QString(auStack_3dc);
+              QString::~QString(auStack_3e0);
+              QString::~QString(auStack_5d8);
+              QString::~QString(&local_48);
+              QTimer::setInterval(*(undefined4 *)(param_1 + 0x20),iVar9 * 1000);
+              QTimer::setInterval(*(undefined4 *)(param_1 + 0x40),iVar6 * 1000);
+              QTimer::start(*(undefined4 *)(param_1 + 0x40));
+              QTimer::start(*(undefined4 *)(param_1 + 0x20));
+              MqttRunner::syncRealTimeData(param_1);
+              MqttRunner::syncHistoryData(param_1);
+            }
           }
         }
         else {
           iVar6 = QString::toInt(auStack_348,0,10);
           if (iVar6 == 0x11) {
-            QString::QString(auStack_5b0,DAT_0024dfcc + 0x24ece0);
-            iVar6 = QJsonObject::contains(auStack_3f0,auStack_5b0);
-            QString::~QString(auStack_5b0);
-            if (iVar6 == 0) {
-              bVar7 = false;
-            }
-            else {
-              QString::QString(auStack_5ac,DAT_0024dfd0 + 0x24ed18);
-              QJsonObject::value(auStack_1f8,auStack_3f0,auStack_5ac);
-              QJsonValue::toObject(&local_48,auStack_1f8);
-              QJsonValue::~QJsonValue(auStack_1f8);
-              QString::~QString(auStack_5ac);
-              QJsonObject::QJsonObject(auStack_3d0,&local_48);
-              MqttRunner::settingChanged(param_1,auStack_3d0);
-              QJsonObject::~QJsonObject(auStack_3d0);
-              QString::QString(auStack_5a8,DAT_0024dfd4 + 0x24ed80);
-              QJsonObject::value(auStack_1e8,&local_48,auStack_5a8);
-              iVar11 = QJsonValue::toInt(auStack_1e8,0);
-              QJsonValue::~QJsonValue(auStack_1e8);
-              QString::~QString(auStack_5a8);
-              QString::QString(auStack_5a4,DAT_0024dfd8 + 0x24edd0);
-              QJsonObject::value(auStack_1d8,&local_48,auStack_5a4);
-              iVar4 = QJsonValue::toInt(auStack_1d8,0);
-              QJsonValue::~QJsonValue(auStack_1d8);
-              QString::~QString(auStack_5a4);
-              iVar6 = iVar4;
-              if (4 < iVar4) {
-                iVar6 = iVar11;
-              }
-              if (iVar6 < 5) {
-                local_68 = *(int **)(DAT_0024fd9c + 0x24f784);
-                QtPrivate::RefCount::ref();
-                QString::QString(auStack_574,DAT_0024fda0 + 0x24f918);
-                LOG::LOG(auStack_3c0,&local_68,auStack_574);
-                QString::QString(auStack_570,DAT_0024fda4 + 0x24f7e0);
-                QString::arg(auStack_56c,auStack_570,iVar10,0,CONCAT22(uVar14,0x20))
-                ;
-                QString::arg(auStack_568,auStack_56c,iVar11,iVar11 >> 0x1f,0,10,0x20);
-                uVar14 = 0;
-                QString::arg(auStack_564,auStack_568,iVar4,iVar4 >> 0x1f,0,10,0x20);
-                LOG::error(auStack_3c0,auStack_564);
-                QString::~QString(auStack_564);
-                QString::~QString(auStack_568);
-                QString::~QString(auStack_56c);
-                QString::~QString(auStack_570);
+            if (*(int *)(param_1 + 0xc4) == 0) {
+              QString::QString(auStack_5b0,DAT_0024dfcc + 0x24ece0);
+              iVar6 = QJsonObject::contains(auStack_3f0,auStack_5b0);
+              QString::~QString(auStack_5b0);
+              if (iVar6 == 0) {
                 bVar7 = false;
-                QString::~QString(auStack_3bc);
-                QString::~QString(auStack_3c0);
-                QString::~QString(auStack_574);
-                QString::~QString(&local_68);
               }
               else {
-                local_68 = *(int **)(DAT_0024dfdc + 0x24ee34);
-                QtPrivate::RefCount::ref();
-                QString::QString(auStack_5a0,DAT_0024dfe0 + 0x24efbc);
-                LOG::LOG(auStack_3c8,&local_68,auStack_5a0);
-                QString::QString(auStack_59c,DAT_0024dfe4 + 0x24ee84);
-                QString::arg(auStack_598,auStack_59c,iVar10,0,CONCAT22(uVar14,0x20))
-                ;
-                QString::arg(auStack_594,auStack_598,iVar11,iVar11 >> 0x1f,0,10,0x20);
-                uVar14 = 0;
-                QString::arg(auStack_590,auStack_594,iVar4,iVar4 >> 0x1f,0,10,0x20);
-                LOG::info(auStack_3c8,auStack_590);
-                QString::~QString(auStack_590);
-                QString::~QString(auStack_594);
-                QString::~QString(auStack_598);
-                QString::~QString(auStack_59c);
-                QString::~QString(auStack_3c4);
-                QString::~QString(auStack_3c8);
-                QString::~QString(auStack_5a0);
-                QString::~QString(&local_68);
-                QTimer::setInterval(*(undefined4 *)(param_1 + 0x28),iVar11 * 1000);
-                if (*(int *)(*(int *)(param_1 + 0x40) + 8) < 0) {
-                  QTimer::setInterval(*(undefined4 *)(param_1 + 0x20),iVar11 * 1000);
+                QString::QString(auStack_5ac,DAT_0024dfd0 + 0x24ed18);
+                QJsonObject::value(auStack_1f8,auStack_3f0,auStack_5ac);
+                QJsonValue::toObject(&local_48,auStack_1f8);
+                QJsonValue::~QJsonValue(auStack_1f8);
+                QString::~QString(auStack_5ac);
+                QJsonObject::QJsonObject(auStack_3d0,&local_48);
+                MqttRunner::settingChanged(param_1,auStack_3d0);
+                QJsonObject::~QJsonObject(auStack_3d0);
+                QString::QString(auStack_5a8,DAT_0024dfd4 + 0x24ed80);
+                QJsonObject::value(auStack_1e8,&local_48,auStack_5a8);
+                iVar11 = QJsonValue::toInt(auStack_1e8,0);
+                QJsonValue::~QJsonValue(auStack_1e8);
+                QString::~QString(auStack_5a8);
+                QString::QString(auStack_5a4,DAT_0024dfd8 + 0x24edd0);
+                QJsonObject::value(auStack_1d8,&local_48,auStack_5a4);
+                iVar4 = QJsonValue::toInt(auStack_1d8,0);
+                QJsonValue::~QJsonValue(auStack_1d8);
+                QString::~QString(auStack_5a4);
+                iVar6 = iVar4;
+                if (4 < iVar4) {
+                  iVar6 = iVar11;
                 }
-                QTimer::start(*(undefined4 *)(param_1 + 0x28));
-                QTimer::setInterval(*(undefined4 *)(param_1 + 0x38),iVar4 * 1000);
-                if (*(int *)(*(int *)(param_1 + 0x38) + 0xc) != 900000) {
-                  MqttRunner::saveHistoryData(param_1);
-                }
-                QString::QString(auStack_58c,DAT_0024dfe8 + 0x24efe0);
-                uVar12 = CONCAT22(uVar14,0x20);
-                QString::arg(auStack_588,auStack_58c,iVar10,0,uVar12);
-                uVar12 = CONCAT22((short)((uint)uVar12 >> 0x10),0x20);
-                QString::arg
-                          (auStack_584,auStack_588,DAT_0024fd38 + 0x24f024,0,uVar12);
-                uVar14 = (undefined2)((uint)uVar12 >> 0x10);
-                QVariant::QVariant(auStack_1c8,iVar11);
-                uVar12 = *(undefined4 *)(iVar9 + DAT_0024fd3c);
-                QSettings::setValue(uVar12,auStack_584,auStack_1c8);
-                QVariant::~QVariant(auStack_1c8);
-                QString::~QString(auStack_584);
-                QString::~QString(auStack_588);
-                QString::~QString(auStack_58c);
-                QString::QString(auStack_580,DAT_0024fd40 + 0x24f0a8);
-                uVar13 = CONCAT22(uVar14,0x20);
-                QString::arg(auStack_57c,auStack_580,iVar10,0,uVar13);
-                uVar13 = CONCAT22((short)((uint)uVar13 >> 0x10),0x20);
-                QString::arg
-                          (auStack_578,auStack_57c,DAT_0024fd44 + 0x24f0ec,0,uVar13);
-                uVar14 = (undefined2)((uint)uVar13 >> 0x10);
-                QVariant::QVariant(auStack_1b8,iVar4);
-                QSettings::setValue(uVar12,auStack_578,auStack_1b8);
-                QVariant::~QVariant(auStack_1b8);
-                QString::~QString(auStack_578);
-                QString::~QString(auStack_57c);
-                QString::~QString(auStack_580);
-                bVar7 = true;
-              }
-              QJsonObject::~QJsonObject(&local_48);
-            }
-            QString::QString(auStack_560,DAT_0024fd48 + 0x24f15c);
-            iVar9 = QJsonObject::contains(auStack_3f0,auStack_560);
-            if (iVar9 == 0) {
-              QString::~QString(auStack_560);
-            }
-            else {
-              QString::QString(auStack_55c,DAT_0024fd68 + 0x24f370);
-              iVar9 = QJsonObject::contains(auStack_3f0,auStack_55c);
-              QString::~QString(auStack_55c);
-              QString::~QString(auStack_560);
-              if (iVar9 != 0) {
-                QString::QString(auStack_558,DAT_0024fd6c + 0x24f3a8);
-                QJsonObject::value(auStack_1a8,auStack_3f0,auStack_558);
-                uVar12 = QJsonValue::toInt(auStack_1a8,0);
-                QJsonValue::~QJsonValue(auStack_1a8);
-                QString::~QString(auStack_558);
-                QJsonObject::QJsonObject(&local_48);
-                QString::QString(auStack_554,DAT_0024fd70 + 0x24f3fc);
-                QJsonValue::QJsonValue(auStack_198,DAT_0024fd74 + 0x24f414);
-                QJsonObject::insert
-                          (auStack_3b8,&local_48,auStack_554,auStack_198);
-                QJsonValue::~QJsonValue(auStack_198);
-                QString::~QString(auStack_554);
-                QString::QString(auStack_550,DAT_0024fd78 + 0x24f450);
-                QJsonValue::QJsonValue(auStack_188,uVar12);
-                QJsonObject::insert
-                          (auStack_3b0,&local_48,auStack_550,auStack_188);
-                QJsonValue::~QJsonValue(auStack_188);
-                QString::~QString(auStack_550);
-                if (bVar7) {
-                  QString::QString(auStack_54c,DAT_0024fd7c + 0x24f4a8);
-                  QJsonValue::QJsonValue(auStack_178,0);
-                  QJsonObject::insert
-                            (auStack_3a8,&local_48,auStack_54c,auStack_178);
-                  QJsonValue::~QJsonValue(auStack_178);
-                  QString::~QString(auStack_54c);
+                if (iVar6 < 5) {
+                  local_68 = *(int **)(DAT_0024fd9c + 0x24f784);
+                  QtPrivate::RefCount::ref();
+                  QString::QString(auStack_574,DAT_0024fda0 + 0x24f918);
+                  LOG::LOG(auStack_3c0,&local_68,auStack_574);
+                  QString::QString(auStack_570,DAT_0024fda4 + 0x24f7e0);
+                  QString::arg
+                            (auStack_56c,auStack_570,iVar10,0,CONCAT22(uVar14,0x20));
+                  QString::arg
+                            (auStack_568,auStack_56c,iVar11,iVar11 >> 0x1f,0,10,0x20);
+                  uVar14 = 0;
+                  QString::arg(auStack_564,auStack_568,iVar4,iVar4 >> 0x1f,0,10,0x20);
+                  LOG::error(auStack_3c0,auStack_564);
+                  QString::~QString(auStack_564);
+                  QString::~QString(auStack_568);
+                  QString::~QString(auStack_56c);
+                  QString::~QString(auStack_570);
+                  bVar7 = false;
+                  QString::~QString(auStack_3bc);
+                  QString::~QString(auStack_3c0);
+                  QString::~QString(auStack_574);
+                  QString::~QString(&local_68);
                 }
                 else {
-                  QString::QString(auStack_548,DAT_0024fdb4 + 0x24f9a4);
-                  QJsonValue::QJsonValue(auStack_168,0xffffffff);
-                  QJsonObject::insert
-                            (auStack_3a0,&local_48,auStack_548,auStack_168);
-                  QJsonValue::~QJsonValue(auStack_168);
-                  QString::~QString(auStack_548);
-                  QString::QString(auStack_544,DAT_0024fdb8 + 0x24f9f4);
-                  QJsonValue::QJsonValue(auStack_158,DAT_0024fdbc + 0x24fa08);
-                  QJsonObject::insert
-                            (auStack_398,&local_48,auStack_544,auStack_158);
-                  QJsonValue::~QJsonValue(auStack_158);
-                  QString::~QString(auStack_544);
+                  local_68 = *(int **)(DAT_0024dfdc + 0x24ee34);
+                  QtPrivate::RefCount::ref();
+                  QString::QString(auStack_5a0,DAT_0024dfe0 + 0x24efbc);
+                  LOG::LOG(auStack_3c8,&local_68,auStack_5a0);
+                  QString::QString(auStack_59c,DAT_0024dfe4 + 0x24ee84);
+                  QString::arg
+                            (auStack_598,auStack_59c,iVar10,0,CONCAT22(uVar14,0x20));
+                  QString::arg
+                            (auStack_594,auStack_598,iVar11,iVar11 >> 0x1f,0,10,0x20);
+                  uVar14 = 0;
+                  QString::arg(auStack_590,auStack_594,iVar4,iVar4 >> 0x1f,0,10,0x20);
+                  LOG::info(auStack_3c8,auStack_590);
+                  QString::~QString(auStack_590);
+                  QString::~QString(auStack_594);
+                  QString::~QString(auStack_598);
+                  QString::~QString(auStack_59c);
+                  QString::~QString(auStack_3c4);
+                  QString::~QString(auStack_3c8);
+                  QString::~QString(auStack_5a0);
+                  QString::~QString(&local_68);
+                  QTimer::setInterval(*(undefined4 *)(param_1 + 0x28),iVar11 * 1000);
+                  if (*(int *)(*(int *)(param_1 + 0x40) + 8) < 0) {
+                    QTimer::setInterval(*(undefined4 *)(param_1 + 0x20),iVar11 * 1000);
+                  }
+                  QTimer::start(*(undefined4 *)(param_1 + 0x28));
+                  QTimer::setInterval(*(undefined4 *)(param_1 + 0x38),iVar4 * 1000);
+                  if (*(int *)(*(int *)(param_1 + 0x38) + 0xc) != 900000) {
+                    MqttRunner::saveHistoryData(param_1);
+                  }
+                  QString::QString(auStack_58c,DAT_0024dfe8 + 0x24efe0);
+                  uVar12 = CONCAT22(uVar14,0x20);
+                  QString::arg(auStack_588,auStack_58c,iVar10,0,uVar12);
+                  uVar12 = CONCAT22((short)((uint)uVar12 >> 0x10),0x20);
+                  QString::arg
+                            (auStack_584,auStack_588,DAT_0024fd38 + 0x24f024,0,uVar12);
+                  uVar14 = (undefined2)((uint)uVar12 >> 0x10);
+                  QVariant::QVariant(auStack_1c8,iVar11);
+                  uVar12 = *(undefined4 *)(iVar9 + DAT_0024fd3c);
+                  QSettings::setValue(uVar12,auStack_584,auStack_1c8);
+                  QVariant::~QVariant(auStack_1c8);
+                  QString::~QString(auStack_584);
+                  QString::~QString(auStack_588);
+                  QString::~QString(auStack_58c);
+                  QString::QString(auStack_580,DAT_0024fd40 + 0x24f0a8);
+                  uVar13 = CONCAT22(uVar14,0x20);
+                  QString::arg(auStack_57c,auStack_580,iVar10,0,uVar13);
+                  uVar13 = CONCAT22((short)((uint)uVar13 >> 0x10),0x20);
+                  QString::arg
+                            (auStack_578,auStack_57c,DAT_0024fd44 + 0x24f0ec,0,uVar13);
+                  uVar14 = (undefined2)((uint)uVar13 >> 0x10);
+                  QVariant::QVariant(auStack_1b8,iVar4);
+                  QSettings::setValue(uVar12,auStack_578,auStack_1b8);
+                  QVariant::~QVariant(auStack_1b8);
+                  QString::~QString(auStack_578);
+                  QString::~QString(auStack_57c);
+                  QString::~QString(auStack_580);
+                  bVar7 = true;
                 }
-                QJsonDocument::QJsonDocument(auStack_540,&local_48);
-                QJsonDocument::toJson(auStack_53c,auStack_540,1);
-                QString::QString(&local_88,auStack_53c);
-                QByteArray::~QByteArray(auStack_53c);
-                QJsonDocument::~QJsonDocument(auStack_540);
-                local_68 = *(int **)(DAT_0024fd80 + 0x24f530);
-                QtPrivate::RefCount::ref();
-                QString::QString(auStack_538,DAT_0024fd84 + 0x24f6b4);
-                LOG::LOG(auStack_390,&local_68,auStack_538);
-                QString::QString(auStack_534,DAT_0024fd88 + 0x24f570);
-                QString::arg(auStack_530,auStack_534,iVar10,0,CONCAT22(uVar14,0x20))
-                ;
-                QString::arg(auStack_52c,auStack_530,&local_88,0,0x20);
-                LOG::info(auStack_390,auStack_52c);
-                QString::~QString(auStack_52c);
-                QString::~QString(auStack_530);
-                QString::~QString(auStack_534);
-                QString::~QString(auStack_38c);
-                QString::~QString(auStack_390);
-                QString::~QString(auStack_538);
-                QString::~QString(&local_68);
-                uVar12 = *(undefined4 *)(param_1 + 8);
-                QMqttTopicName::QMqttTopicName(auStack_524,param_1 + 0x74);
-                QString::toLatin1_helper(auStack_528,&local_88);
-                QMqttClient::publish
-                          (uVar12,auStack_524,auStack_528,2,0);
-                QByteArray::~QByteArray(auStack_528);
-                QMqttTopicName::~QMqttTopicName(auStack_524);
-                QString::~QString(&local_88);
                 QJsonObject::~QJsonObject(&local_48);
+              }
+              QString::QString(auStack_560,DAT_0024fd48 + 0x24f15c);
+              iVar9 = QJsonObject::contains(auStack_3f0,auStack_560);
+              if (iVar9 == 0) {
+                QString::~QString(auStack_560);
+              }
+              else {
+                QString::QString(auStack_55c,DAT_0024fd68 + 0x24f370);
+                iVar9 = QJsonObject::contains(auStack_3f0,auStack_55c);
+                QString::~QString(auStack_55c);
+                QString::~QString(auStack_560);
+                if (iVar9 != 0) {
+                  QString::QString(auStack_558,DAT_0024fd6c + 0x24f3a8);
+                  QJsonObject::value(auStack_1a8,auStack_3f0,auStack_558);
+                  uVar12 = QJsonValue::toInt(auStack_1a8,0);
+                  QJsonValue::~QJsonValue(auStack_1a8);
+                  QString::~QString(auStack_558);
+                  QJsonObject::QJsonObject(&local_48);
+                  QString::QString(auStack_554,DAT_0024fd70 + 0x24f3fc);
+                  QJsonValue::QJsonValue(auStack_198,DAT_0024fd74 + 0x24f414);
+                  QJsonObject::insert
+                            (auStack_3b8,&local_48,auStack_554,auStack_198);
+                  QJsonValue::~QJsonValue(auStack_198);
+                  QString::~QString(auStack_554);
+                  QString::QString(auStack_550,DAT_0024fd78 + 0x24f450);
+                  QJsonValue::QJsonValue(auStack_188,uVar12);
+                  QJsonObject::insert
+                            (auStack_3b0,&local_48,auStack_550,auStack_188);
+                  QJsonValue::~QJsonValue(auStack_188);
+                  QString::~QString(auStack_550);
+                  if (bVar7) {
+                    QString::QString(auStack_54c,DAT_0024fd7c + 0x24f4a8);
+                    QJsonValue::QJsonValue(auStack_178,0);
+                    QJsonObject::insert
+                              (auStack_3a8,&local_48,auStack_54c,auStack_178);
+                    QJsonValue::~QJsonValue(auStack_178);
+                    QString::~QString(auStack_54c);
+                  }
+                  else {
+                    QString::QString(auStack_548,DAT_0024fdb4 + 0x24f9a4);
+                    QJsonValue::QJsonValue(auStack_168,0xffffffff);
+                    QJsonObject::insert
+                              (auStack_3a0,&local_48,auStack_548,auStack_168);
+                    QJsonValue::~QJsonValue(auStack_168);
+                    QString::~QString(auStack_548);
+                    QString::QString(auStack_544,DAT_0024fdb8 + 0x24f9f4);
+                    QJsonValue::QJsonValue(auStack_158,DAT_0024fdbc + 0x24fa08);
+                    QJsonObject::insert
+                              (auStack_398,&local_48,auStack_544,auStack_158);
+                    QJsonValue::~QJsonValue(auStack_158);
+                    QString::~QString(auStack_544);
+                  }
+                  QJsonDocument::QJsonDocument(auStack_540,&local_48);
+                  QJsonDocument::toJson(auStack_53c,auStack_540,1);
+                  QString::QString(&local_88,auStack_53c);
+                  QByteArray::~QByteArray(auStack_53c);
+                  QJsonDocument::~QJsonDocument(auStack_540);
+                  local_68 = *(int **)(DAT_0024fd80 + 0x24f530);
+                  QtPrivate::RefCount::ref();
+                  QString::QString(auStack_538,DAT_0024fd84 + 0x24f6b4);
+                  LOG::LOG(auStack_390,&local_68,auStack_538);
+                  QString::QString(auStack_534,DAT_0024fd88 + 0x24f570);
+                  QString::arg
+                            (auStack_530,auStack_534,iVar10,0,CONCAT22(uVar14,0x20));
+                  QString::arg(auStack_52c,auStack_530,&local_88,0,0x20);
+                  LOG::info(auStack_390,auStack_52c);
+                  QString::~QString(auStack_52c);
+                  QString::~QString(auStack_530);
+                  QString::~QString(auStack_534);
+                  QString::~QString(auStack_38c);
+                  QString::~QString(auStack_390);
+                  QString::~QString(auStack_538);
+                  QString::~QString(&local_68);
+                  uVar12 = *(undefined4 *)(param_1 + 8);
+                  QMqttTopicName::QMqttTopicName(auStack_524,param_1 + 0x74);
+                  QString::toLatin1_helper(auStack_528,&local_88);
+                  QMqttClient::publish
+                            (uVar12,auStack_524,auStack_528,2,0);
+                  QByteArray::~QByteArray(auStack_528);
+                  QMqttTopicName::~QMqttTopicName(auStack_524);
+                  QString::~QString(&local_88);
+                  QJsonObject::~QJsonObject(&local_48);
+                }
               }
             }
           }
@@ -7850,6 +7654,12 @@ int * MqttRunner::MqttRunner
     SceneHandler::updateScenes(auStack_1a8,param_1 + 0x26,local_48);
     QJsonObject::~QJsonObject(auStack_1a8);
     QString::~QString(local_48);
+  }
+  if (param_1[0x31] == 1) {
+    QTimer::setInterval(param_1[0xe],60000);
+    if (*(int *)(param_1[10] + 0xc) != 300000) {
+      QTimer::setInterval(param_1[10],60000);
+    }
   }
   QTimer::setInterval(param_1[8],*(undefined4 *)(param_1[10] + 0xc));
   return param_1;

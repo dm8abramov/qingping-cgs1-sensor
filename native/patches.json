@@ -10,5 +10,77 @@
     "before": "e9aa8ce8af81e7bd91e7bb9ce698afe590a6e8bf9ee68ea5",
     "after": "45787465726e616c2049502070696e6720736b6970706564",
     "reason": "Replace the network check log label"
+  },
+  {
+    "va": "0x24db78",
+    "before": "1b01000a",
+    "after": "89e7ff0a",
+    "reason": "Keep remote type 16 on the primary client only"
+  },
+  {
+    "va": "0x24db90",
+    "before": "4103000a",
+    "after": "88e7ff0a",
+    "reason": "Keep remote type 12 on the primary client only"
+  },
+  {
+    "va": "0x24dba8",
+    "before": "4704000a",
+    "after": "87e7ff0a",
+    "reason": "Keep remote type 17 on the primary client only"
+  },
+  {
+    "va": "0x2479a0",
+    "before": "f04f2de95cd04de230708de20c008de50700a0e166cbf7ebdc039fe50410a0e300008fe080cbf7ebd0139fe50020a0e340008de52c508de250208de50330a0e3",
+    "after": "1eff2fe118c09de5c4c09ce500005ce38d19000ab11b00ea18c09de5c4c09ce500005ce3b41b000aac1b00ea18c09de5c4c09ce500005ce3bb1c000aa71b00ea",
+    "reason": "Disable broker lookup. Use free space for the three per-client checks"
+  },
+  {
+    "va": "0x252cc4",
+    "before": "283094e5",
+    "after": "45d3ffea",
+    "reason": "Apply local timing after reading per-host settings"
+  },
+  {
+    "va": "0x2479e0",
+    "before": "01108fe00500a0e154308de50220a0e351cbf7eb48608de20510a0e10600a0e1fcc4f7eb0500a0e138908de240408de2b191faeb0900a0e10420a0e10710a0e1",
+    "after": "c4c094e501005ce30a00001a380094e5601a0ee3dbcaf7eb280094e50c1090e5e0c309e304c040e30c0051e10100000a601a0ee3d3caf7eb283094e5a92c00ea",
+    "reason": "Sample every minute and send every one or five minutes on the private client"
+  },
+  {
+    "va": "0x24e3b8",
+    "before": "c40000da",
+    "after": "c40000ea",
+    "reason": "Skip third_hosts parsing"
+  },
+  {
+    "va": "0x254f00",
+    "before": "00309be5",
+    "after": "750000ea",
+    "reason": "Skip private client removal, replacement and settings writes"
+  },
+  {
+    "va": "0x24932c",
+    "before": "a02cfeeb",
+    "after": "00f020e3",
+    "reason": "Omit MQTT credentials and raw inbound payload from the device log"
+  },
+  {
+    "va": "0x24d844",
+    "before": "5a1bfeeb",
+    "after": "00f020e3",
+    "reason": "Omit MQTT credentials and raw inbound payload from the device log"
+  },
+  {
+    "va": "0x254bfc",
+    "before": "6cfefdeb",
+    "after": "00f020e3",
+    "reason": "Omit MQTT credentials and raw inbound payload from the device log"
+  },
+  {
+    "va": "0x255274",
+    "before": "cefcfdeb",
+    "after": "00f020e3",
+    "reason": "Omit MQTT credentials and raw inbound payload from the device log"
   }
 ]

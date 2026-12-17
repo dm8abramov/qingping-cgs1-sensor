@@ -1,0 +1,2 @@
+module LocalMqtt
+plugin localmqtt
