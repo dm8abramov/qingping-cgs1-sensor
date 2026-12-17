@@ -36,6 +36,42 @@
     "reason": "Sample every minute and send every one or five minutes on the private client"
   },
   {
+    "va": "0x242620",
+    "before": "c44095e5",
+    "after": "fe1400ea",
+    "reason": "Skip uninitialized private history saves"
+  },
+  {
+    "va": "0x247a20",
+    "before": "0630a0e195c5f7eb0600a0e114808de254caf7eb0400a0e1a791faeb0800a0e10710a0e1d6c7f7eb18a08de20810a0e10a00a0e10120a0e36ecaf7eb18309de50c2093e5041093e5020093e09300000a000051e30b00000a0230d3e7000053e3",
+    "after": "c44095e5010054e3fdeaff1a80cf04e3c3c744e358309de50c0053e102ebff0a60309de50c0053e1ffeaff0a68309de50c0053e1fceaff0a70309de50c0053e1f9eaff0a78309de50c0053e1f6eaff0a80309de50c0053e1f3eaff0ae8eaffea",
+    "reason": "Skip uninitialized private history saves (guard)"
+  },
+  {
+    "va": "0x24643c",
+    "before": "423f8de2",
+    "after": "8f0500ea",
+    "reason": "Skip uninitialized private real-time packets"
+  },
+  {
+    "va": "0x247a80",
+    "before": "0310a0010700000a01c080e0013080e20c0053e1031060e00200000a0120d3e4000052e3f9ffff1a47cbf7eb18309de510008de5002093e5000052e37600000a010072e30900000a5ff07ff59f2f93e1012042e2921f83e1000051e3faffff1a000052e35ff07ff518309d056a00000a0800a0e17dc7f7eba4329fe503209fe72c208de5003092e5013083e2010053e30600009a5ff07ff59f3f92e1013083e2931f82e1000051e3faffff1a5ff07ff570029fe50f10a0e300008fe0",
+    "after": "c43095e5010053e32900001a5d82fbeb000090e5000050e360faff0a80cf04e3c3c744e3083090e5000053e35bfaff0a143093e50c0053e158faff0a103090e5000053e355faff0a143093e50c0053e152faff0a183090e5000053e34ffaff0a143093e50c0053e14cfaff0a203090e5000053e349faff0a143093e50c0053e146faff0a283090e5000053e343faff0a143093e50c0053e140faff0a383090e5000053e33dfaff0a143093e50c0053e13afaff0a423f8de240faffea",
+    "reason": "Skip uninitialized private real-time packets (guard)"
+  },
+  {
+    "va": "0x24a16c",
+    "before": "389093e5",
+    "after": "72f6ffea",
+    "reason": "Omit stale startup rows from private history uploads"
+  },
+  {
+    "va": "0x247b3c",
+    "before": "d80080e221cbf7eb38008de50510a0e10400a0e10920a0e1012dfeeb4c029fe51f10a0e300008fe018cbf7eb48008de52030a0e3b030cde11ca08de20c309de50a00a0e10610a0e15c2083e20030a0e3a4c8f7eb2030a0e310808de203b08de00820a0e1b030cde1",
+    "after": "74209de5c42092e5010052e31300001a80cf04e3c3c744e30c2093e50c0052e1630b000a142093e50c0052e1600b000a1c2093e50c0052e15d0b000a242093e50c0052e15a0b000a2c2093e50c0052e1570b000a342093e50c0052e1540b000a389093e5720900ea",
+    "reason": "Omit stale startup rows from private history uploads (guard)"
+  },
+  {
     "va": "0x24e3b8",
     "before": "c40000da",
     "after": "c40000ea",

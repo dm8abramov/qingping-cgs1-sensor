@@ -13,6 +13,58 @@ def branch(site, target, condition=14):
     return (condition<<28) | 0x0a000000 | ((diff//4) & 0xffffff)
 
 
+def reading_guards(image, replace, address):
+    """Use the unused body of requestMqttInfo. All three hooks run before Qt owns a row."""
+    sentinel = struct.unpack('<I', struct.pack('<f', 99999.0))[0]
+    for literal in (0x1269f8, 0x126a04):
+        require(struct.unpack_from('<I', image, literal-0x10000)[0] == sentinel,
+                'unexpected AirData initial value')
+    load_sentinel = [0xe304cf80, 0xe344c7c3]  # movw ip,#0x4f80 / movt ip,#0x47c3
+
+    def install(site, instruction, code, reason):
+        nonlocal address
+        require(struct.unpack_from('<I', image, site-0x10000)[0] == instruction, reason)
+        end = address + 4*len(code)
+        require(end <= 0x247d9c, 'MQTT guards exceed unused instruction space')
+        replace(site, [branch(site, address)], reason)
+        replace(address, code, reason + ' (guard)')
+        address = end
+
+    # saveHistoryData has finished assembling the six floats on its stack. On a
+    # rejected sample, still arm the periodic timer below saveCacheData.
+    code = [0xe59540c4, 0xe3540001, branch(address+8, 0x242624, 1), *load_sentinel]
+    for offset in range(88, 129, 8):
+        code.extend([0xe59d3000 | offset, 0xe153000c,    # ldr r3,[sp,#offset] / cmp r3,ip
+                     branch(address+4*len(code)+8, 0x24264c, 0)])
+    code.append(branch(address+4*len(code), 0x242624))
+    install(0x242620, 0xe59540c4, code, 'Skip uninitialized private history saves')
+
+    # syncRealTimeData has saved lr and this (r5), checked connection and mode,
+    # but has not constructed any JSON yet. Return via the normal stack epilogue.
+    code = [0xe59530c4, 0xe3530001, 0,                # ldr r3,[r5,#196] / cmp r3,#1
+            branch(address+12, 0x128408) | 0x01000000,  # bl AirDataController::getInstance
+            0xe5900000, 0xe3500000, branch(address+24, 0x246420, 0), *load_sentinel]
+    for offset in (8, 16, 24, 32, 40, 56):
+        code.extend([0xe5903000 | offset, 0xe3530000,  # AirData pointer or null
+                     branch(address+4*len(code)+8, 0x246420, 0),
+                     0xe5933014, 0xe153000c,           # ldr r3,[r3,#20] / cmp r3,ip
+                     branch(address+4*len(code)+20, 0x246420, 0)])
+    code[2] = branch(address+8, address+4*len(code), 1)
+    code.extend([0xe28d3f42, branch(address+4*len(code)+4, 0x246440)])
+    install(0x24643c, 0xe28d3f42, code, 'Skip uninitialized private real-time packets')
+
+    # getCacheDataListResult may still contain startup samples from older builds.
+    # r3 is the cacheDataInfo pointer. Continue at the list increment, before any
+    # per-row object is created. Keep the original QList and type 18 ACK mapping.
+    code = [0xe59d2074, 0xe59220c4, 0xe3520001, 0, *load_sentinel]
+    for offset in range(12, 53, 8):
+        code.extend([0xe5932000 | offset, 0xe152000c,  # ldr r2,[r3,#offset] / cmp r2,ip
+                     branch(address+4*len(code)+8, 0x24a8f0, 0)])
+    code[3] = branch(address+12, address+4*len(code), 1)
+    code.extend([0xe5939038, branch(address+4*len(code)+4, 0x24a170)])
+    install(0x24a16c, 0xe5939038, code, 'Omit stale startup rows from private history uploads')
+
+
 def changes(image):
     patches = []
     def replace(site, words, why):
@@ -59,6 +111,7 @@ def changes(image):
         branch(first+60, site+4),
     ]
     replace(first, timer, 'Sample every minute and send every one or five minutes on the private client')
+    reading_guards(image, replace, first + 4*len(timer))
     # Ignore all third_hosts entries. Even an empty list would otherwise erase local settings.
     replace(0x24e3b8,[branch(0x24e3b8,0x24e6d0)],'Skip third_hosts parsing')
     replace(0x254f00,[branch(0x254f00,0x2550dc)],'Skip private client removal, replacement and settings writes')
