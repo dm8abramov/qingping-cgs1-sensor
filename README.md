@@ -48,7 +48,7 @@ cp -n stock/resources/Main/MainPage.qml src/resources/Main/MainPage.qml
 
 ## Что изменено
 
-- **Заставки.** В [меню выбора](src/resources/Modules/Screen/ScreenSaverPage.qml) к трём штатным вариантам добавлен [«Рассвет»](src/resources/ScreenSaver/Sunrise/SunrisePage.qml). [Загрузчик](src/resources/ScreenSaver/ScreenSaverPage.qml) переводит старое значение 3 на код 4.
+- **Заставки.** В [меню выбора](src/resources/Modules/Screen/ScreenSaverPage.qml) к трём штатным вариантам добавлен [«Рассвет»](src/resources/ScreenSaver/Sunrise/SunrisePage.qml). [Загрузчик](src/resources/ScreenSaver/ScreenSaverPage.qml) переводит старое значение 3 на код 4. [Замеры нагрузки CPU и температуры на CGS1](docs/SUNRISE.md).
 - **Private Cloud.** На [экране настройки MQTT](src/resources/Modules/ThirdMQTT/ThirdMqttPage.qml) можно проверить подключение, задать брокер, топики и период отправки в одну или пять минут. Основной клиент Qingping продолжает работать. [Подробности и ограничения](docs/MQTT.md).
 - **Wi-Fi.** [Патч WiFiRunner](src/patches/wifi.json) отключает проверку внешних IP через ping. Результаты исследования штатного поведения описаны в [NETWORK.md](docs/NETWORK.md).
 
