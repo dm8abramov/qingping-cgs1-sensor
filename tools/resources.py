@@ -88,6 +88,24 @@ def compress(blob):
     return struct.pack('>I', len(blob)) + zlib.compress(blob, 9)
 
 
+def resource_source(root, name):
+    path = root / name
+    require(path.is_file() and not path.is_symlink(), 'Missing resource: ' + str(name))
+    blob = path.read_bytes()
+    if name != Path('ScreenSaver/ScreenSaverPage.qml'):
+        return blob
+
+    # The stock Qt tree is full. Inline the local component in the existing loader slot.
+    page = resource_source(root, Path('ScreenSaver/Sunrise/SunrisePage.qml'))
+    imports, separator, body = page.partition(b'\n\n')
+    module = b'import "Sunrise"\n'
+    instance = b'SunrisePage {}'
+    require(separator and body.strip() and all(line in blob.splitlines() for line in imports.splitlines()),
+            'SunrisePage imports must also be present in ScreenSaverPage')
+    require(blob.count(module) == blob.count(instance) == 1, 'Expected one SunrisePage in the loader')
+    return blob.replace(module, b'').replace(instance, body.rstrip())
+
+
 def repack(image, root):
     wanted = unpack(image)
     modified = []
@@ -96,12 +114,10 @@ def repack(image, root):
         entries = collection(image, prefix)
         changed = []
         for e in entries:
-            path = root / e.path
             if e.path == PRIVATE:
                 # Vendor example contains a credential. Preserve it in-place, outside Git.
                 continue
-            require(path.is_file() and not path.is_symlink(), 'Missing resource: ' + str(e.path))
-            blob = path.read_bytes()
+            blob = resource_source(root, e.path)
             if blob == wanted[e.path]:
                 continue
             wanted[e.path] = blob

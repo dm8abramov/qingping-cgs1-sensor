@@ -36,12 +36,8 @@ QPage {
                 }
             }
             QComboBox {
-                spacing: 4
-                onHeightChanged: if (height > 416) height = 416
                 Layout.fillWidth: true
-                Layout.preferredHeight: 416
-                Layout.minimumHeight: 416
-                Layout.maximumHeight: 416
+                Layout.preferredHeight: 380
                 clip: true
                 model: ListModel {
                     ListElement {
@@ -57,15 +53,11 @@ QPage {
                         value: Screen.FlipClockSaver
                     }
                     ListElement {
-                        text: "Twilight"
-                        value: 3
-                    }
-                    ListElement {
-                        text: "Рассвет"
+                        text: "Sunrise"
                         value: 4
                     }
                 }
-                currentValue: screenManager.screenSaver
+                currentValue: screenManager.screenSaver === 3 ? 4 : screenManager.screenSaver
                 onCurrentValueChanged: screenManager.screenSaver = currentValue
             }
             QButton {

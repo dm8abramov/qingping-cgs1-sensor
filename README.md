@@ -14,7 +14,9 @@
 
 ## Заставки
 
-В меню Screen Saver появились Twilight (3) и «Рассвет» (4). Три заводские заставки сохранены. Обе новые заставки находятся в [ScreenSaverPage.qml](ScreenSaver/ScreenSaverPage.qml). Время, погоду и показания они получают из моделей SnowApp.
+В меню Screen Saver доступны три штатные заставки и [Sunrise](ScreenSaver/Sunrise/SunrisePage.qml) с кодом 4. При выборе, сохранённом под старым кодом 3, откроется Sunrise.
+
+Заставку редактируйте в её папке. В таблице ресурсов SnowApp нет свободных записей, поэтому сборщик встраивает компонент Sunrise в [ScreenSaverPage.qml](ScreenSaver/ScreenSaverPage.qml).
 
 ## Private Cloud MQTT
 

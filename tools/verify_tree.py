@@ -3,14 +3,14 @@ from hashlib import sha256
 from pathlib import Path
 import re
 import sys
-from resources import ROOT, PRIVATE, unpack, require
+from resources import ROOT, PRIVATE, unpack, require, resource_source
 
 data = Path(sys.argv[1]).read_bytes()
 require(sha256(data).hexdigest() == (ROOT / 'expected.sha256').read_text().split()[0], 'SHA-256')
 resources = unpack(data)
 for name, raw in resources.items():
     if name != PRIVATE:
-        require((ROOT / name).read_bytes() == raw, name)
+        require(resource_source(ROOT, name) == raw, name)
 files = list((ROOT/'native').rglob('*.cpp'))
 found = []
 for path in files:
