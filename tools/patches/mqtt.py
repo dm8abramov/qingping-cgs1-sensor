@@ -4,7 +4,7 @@ from pathlib import Path
 import struct
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from tools.resources import original, ROOT, require
+from tools.packaging.resources import original, ROOT, require
 
 
 def branch(site, target, condition=14):
@@ -70,7 +70,5 @@ def changes(image):
 
 
 if __name__ == '__main__':
-    dest = ROOT / 'native/patches.json'
-    prev = json.loads(dest.read_text())
-    require([p['va'] for p in prev[:2]] == ['0x208584','0x2bbeac'], 'missing ping changes')
-    dest.write_text(json.dumps(prev[:2]+changes(original()), indent=2, ensure_ascii=False)+'\n')
+    dest = ROOT / 'src/patches/mqtt.json'
+    dest.write_text(json.dumps(changes(original()), indent=2, ensure_ascii=False)+'\n')

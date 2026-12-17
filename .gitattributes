@@ -1,9 +1,10 @@
-# Byte-for-byte round trip of on-device resources, including original line endings.
-*.qml -text
-*.js -text
+# Keep both trees byte-for-byte identical to their Qt payloads.
+/stock/resources/** -text
+# Trailing spaces in vendor QML are part of the verified original.
+/stock/resources/**/*.qml whitespace=-blank-at-eol
+/src/resources/** -text
+/stock/SnowApp binary
 qmldir -text
-qtquickcontrols2.conf -text
-assets/** -text
 *.qm binary
 *.png binary
 *.jpg binary

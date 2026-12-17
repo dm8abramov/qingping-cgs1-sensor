@@ -21,6 +21,7 @@ build/
 *.rcc
 *.conf
 SnowApp*
+!/stock/SnowApp
 Backup-*
 backups/
 local/
@@ -34,8 +35,9 @@ private/
 *.asm
 *.log.*
 *.jsonl
-!/qtquickcontrols2.conf
-/assets/files/third_demo.json
+!/stock/resources/qtquickcontrols2.conf
+!/src/resources/qtquickcontrols2.conf
+third_demo.json
 *.gpr
 *.rep/
 *.bundle

@@ -238,29 +238,73 @@ LAB_002548b8:
 
 // 0x002549f8  MqttService::updateConnectionConfig(connectionConfig, connectionConfig)
 void MqttService::updateConnectionConfig
-               (int param_1,undefined4 *param_2,int param_3)
+               (int param_1,undefined4 *param_2,int *param_3)
 
 {
   bool bVar1;
-  undefined4 uVar2;
-  int *piVar3;
-  undefined4 uVar4;
+  int iVar2;
+  undefined4 uVar3;
+  int *piVar4;
   undefined4 *puVar5;
-  int **ppiVar6;
-  int **extraout_r1;
-  int **extraout_r1_00;
-  int **extraout_r1_01;
-  int **extraout_r1_02;
+  undefined4 uVar6;
+  size_t __n;
   int iVar7;
   undefined4 uVar8;
   int iVar9;
-  undefined4 uVar10;
+  int iVar10;
   undefined4 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
   undefined4 in_stack_fffffde0;
-  undefined2 uVar12;
+  undefined2 uVar14;
   undefined4 in_stack_fffffde8;
-  undefined2 uVar13;
+  undefined2 uVar15;
   undefined4 local_1ec;
+  undefined4 local_1bc;
+  undefined4 local_1b8;
+  undefined4 local_1b4;
+  undefined4 local_1b0;
+  undefined4 local_1ac;
+  undefined4 local_1a8;
+  undefined4 local_1a4;
+  undefined4 local_1a0;
+  undefined4 local_19c;
+  undefined4 local_198;
+  undefined4 local_194;
+  undefined4 local_190;
+  undefined4 local_18c;
+  undefined4 local_188;
+  undefined4 local_184;
+  undefined4 local_180;
+  undefined4 local_17c;
+  undefined4 local_178;
+  undefined4 local_174;
+  undefined4 local_170;
+  undefined4 local_16c;
+  undefined4 local_168;
+  undefined4 local_164;
+  undefined4 local_160;
+  undefined4 local_15c;
+  undefined4 local_158;
+  undefined4 local_154;
+  undefined4 local_150;
+  undefined4 local_14c;
+  undefined4 local_148;
+  undefined4 local_144;
+  undefined4 local_140;
+  undefined4 local_13c;
+  undefined4 local_138;
+  undefined4 local_134;
+  undefined4 local_130;
+  undefined4 local_12c;
+  undefined4 local_128;
+  undefined4 local_124;
+  undefined4 local_120;
+  undefined4 local_11c;
+  undefined4 local_118;
+  undefined4 local_114;
+  undefined4 local_110;
+  undefined4 local_10c;
   undefined4 local_108;
   undefined4 local_104;
   undefined4 local_100;
@@ -317,8 +361,8 @@ void MqttService::updateConnectionConfig
   int *local_34;
   int *local_30;
 
-  uVar13 = (undefined2)((uint)in_stack_fffffde8 >> 0x10);
-  uVar12 = (undefined2)((uint)in_stack_fffffde0 >> 0x10);
+  uVar15 = (undefined2)((uint)in_stack_fffffde8 >> 0x10);
+  uVar14 = (undefined2)((uint)in_stack_fffffde0 >> 0x10);
   local_98 = *(int **)(DAT_002559f8 + 0x254a0c);
   iVar9 = DAT_002559fc + 0x254a2c;
   if (1 < *local_98 + 1U) {
@@ -332,23 +376,23 @@ void MqttService::updateConnectionConfig
   local_90 = (int *)QString::fromAscii_helper(DAT_00255a00 + 0x254a78,0x16);
   LOG::LOG(&local_48,&local_98);
   local_88 = (int *)QString::fromAscii_helper(DAT_00255a04 + 0x254a98,0x5f);
-  QString::arg(&local_80,&local_88,param_3,0,CONCAT22(uVar12,0x20));
-  uVar2 = CONCAT22(uVar13,0x20);
-  uVar12 = 0;
-  QString::arg
-            (&local_78,&local_80,*(int *)(param_3 + 4),*(int *)(param_3 + 4) >> 0x1f,0,10,uVar2);
-  uVar13 = (undefined2)((uint)uVar2 >> 0x10);
-  uVar2 = CONCAT22(uVar12,0x20);
-  QString::arg(&local_70,&local_78,param_3 + 0x10,0,uVar2);
-  uVar2 = CONCAT22((short)((uint)uVar2 >> 0x10),0x20);
-  QString::arg(&local_68,&local_70,param_3 + 8,0,uVar2);
-  uVar2 = CONCAT22((short)((uint)uVar2 >> 0x10),0x20);
-  QString::arg(&local_60,&local_68,param_3 + 0xc,0,uVar2);
-  uVar2 = CONCAT22((short)((uint)uVar2 >> 0x10),0x20);
-  QString::arg(&local_58,&local_60,param_3 + 0x18,0,uVar2);
-  uVar2 = CONCAT22((short)((uint)uVar2 >> 0x10),0x20);
-  QString::arg(&local_50,&local_58,param_3 + 0x14,0,uVar2);
-  uVar12 = (undefined2)((uint)uVar2 >> 0x10);
+  QString::arg(&local_80,&local_88,param_3,0,CONCAT22(uVar14,0x20));
+  uVar12 = CONCAT22(uVar15,0x20);
+  uVar14 = 0;
+  QString::arg(&local_78,&local_80,param_3[1],param_3[1] >> 0x1f,0,10,uVar12);
+  uVar15 = (undefined2)((uint)uVar12 >> 0x10);
+  uVar12 = CONCAT22(uVar14,0x20);
+  QString::arg(&local_70,&local_78,param_3 + 4,0,uVar12);
+  uVar12 = CONCAT22((short)((uint)uVar12 >> 0x10),0x20);
+  QString::arg(&local_68,&local_70,param_3 + 2,0,uVar12);
+  uVar12 = CONCAT22((short)((uint)uVar12 >> 0x10),0x20);
+  QString::arg(&local_60,&local_68,param_3 + 3,0,uVar12);
+  uVar12 = CONCAT22((short)((uint)uVar12 >> 0x10),0x20);
+  QString::arg(&local_58,&local_60,param_3 + 6,0,uVar12);
+  uVar12 = CONCAT22((short)((uint)uVar12 >> 0x10),0x20);
+  QString::arg(&local_50,&local_58,param_3 + 5,0,uVar12);
+  uVar14 = (undefined2)((uint)uVar12 >> 0x10);
+  LOG::info(&local_48,&local_50);
   if (*local_50 == 0) {
 LAB_002571ec:
     QArrayData::deallocate(local_50,2,4);
@@ -548,6 +592,608 @@ LAB_00254e90:
 LAB_002570f8:
     QArrayData::deallocate(local_98,2,4);
   }
+  iVar7 = DAT_00255a0c;
+  if (((((*(int *)(*param_3 + 4) == 0) || (*(int *)(param_3[2] + 4) == 0)) ||
+       (*(int *)(param_3[3] + 4) == 0)) ||
+      ((*(int *)(param_3[4] + 4) == 0 || (*(int *)(param_3[5] + 4) == 0)))) ||
+     (*(int *)(param_3[6] + 4) == 0)) {
+    uVar12 = *(undefined4 *)(iVar9 + DAT_00255a08);
+    iVar10 = DAT_00255a0c + 0x254f38;
+    iVar2 = QSettings::contains(uVar12,iVar10);
+    if (iVar2 != 0) {
+      QSettings::remove(uVar12,iVar10);
+      QSettings::remove(uVar12,iVar7 + 0x254f3c);
+      QSettings::remove(uVar12,iVar7 + 0x254f40);
+      QSettings::remove(uVar12,iVar7 + 0x254f44);
+      QSettings::remove(uVar12,iVar7 + 0x254f48);
+      QSettings::remove(uVar12,iVar7 + 0x254f4c);
+      QSettings::remove(uVar12,iVar7 + 0x254f50);
+    }
+    if (((*(int *)(param_1 + 0x10) != 0) && (*(int *)(*(int *)(param_1 + 0x10) + 4) != 0)) &&
+       (*(int *)(param_1 + 0x14) != 0)) {
+      QThread::quit(*(undefined4 *)(param_1 + 0x20));
+      if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+        uVar3 = 0;
+      }
+      else {
+        uVar3 = *(undefined4 *)(param_1 + 0x14);
+      }
+      QObject::deleteLater(uVar3);
+      QThread::wait(*(undefined4 *)(param_1 + 0x20),0xffffffff);
+      piVar4 = *(int **)(param_1 + 0x10);
+      *(undefined4 *)(param_1 + 0x10) = 0;
+      *(undefined4 *)(param_1 + 0x14) = 0;
+      if (piVar4 != (int *)0x0) {
+        DataMemoryBarrier(0xf);
+        do {
+          iVar7 = *piVar4;
+          bVar1 = (bool)hasExclusiveAccess(piVar4);
+        } while (!bVar1);
+        *piVar4 = iVar7 + -1;
+        DataMemoryBarrier(0xf);
+        if (iVar7 + -1 == 0) {
+          operator delete();
+        }
+      }
+      local_58 = *(int **)(iVar9 + DAT_00255a10);
+      QList<QObject*>::QList(&local_50,&local_58);
+      piVar4 = (int *)GlobalController::getInstance();
+      iVar7 = *piVar4;
+      if (*(int **)(iVar7 + 0x88) != local_50) {
+        QList<QObject*>::QList(&local_48,&local_50);
+        piVar4 = *(int **)(iVar7 + 0x88);
+        *(int **)(iVar7 + 0x88) = local_48;
+        local_48 = piVar4;
+        QList<QObject*>::~QList(&local_48);
+      }
+      puVar5 = (undefined4 *)GlobalController::getInstance();
+      GlobalController::thirdMqttStateChanged(*puVar5);
+      if (*local_50 == 0) {
+LAB_0025727c:
+        QListData::dispose(local_50);
+      }
+      else if (*local_50 != -1) {
+        DataMemoryBarrier(0xf);
+        do {
+          iVar7 = *local_50;
+          bVar1 = (bool)hasExclusiveAccess(local_50);
+        } while (!bVar1);
+        *local_50 = iVar7 + -1;
+        DataMemoryBarrier(0xf);
+        if (iVar7 + -1 == 0) goto LAB_0025727c;
+      }
+      if (*local_58 == 0) {
+LAB_00257274:
+        QListData::dispose(local_58);
+      }
+      else if (*local_58 != -1) {
+        DataMemoryBarrier(0xf);
+        do {
+          iVar7 = *local_58;
+          bVar1 = (bool)hasExclusiveAccess(local_58);
+        } while (!bVar1);
+        *local_58 = iVar7 + -1;
+        DataMemoryBarrier(0xf);
+        if (iVar7 + -1 == 0) goto LAB_00257274;
+      }
+    }
+    piVar4 = (int *)GlobalController::getInstance();
+    *(undefined4 *)(*piVar4 + 0x34) = 0;
+    puVar5 = (undefined4 *)GlobalController::getInstance();
+    GlobalController::thirdMqttStateChanged(*puVar5);
+  }
+  else {
+    piVar4 = (int *)GlobalController::getInstance();
+    *(undefined4 *)(*piVar4 + 0x34) = 2;
+    puVar5 = (undefined4 *)GlobalController::getInstance();
+    GlobalController::thirdMqttStateChanged(*puVar5);
+    local_60 = *(int **)(DAT_00255a5c + 0x2561c0);
+    if (1 < *local_60 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_60);
+      } while (!bVar1);
+      *local_60 = *local_60 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    local_58 = (int *)QString::fromAscii_helper(DAT_00255a60 + 0x256218,0x16);
+    LOG::LOG(&local_48,&local_60,&local_58);
+    local_50 = (int *)QString::fromAscii_helper(DAT_00255a64 + 0x256230,0x16);
+    LOG::info(&local_48,&local_50);
+    QString::~QString(&local_50);
+    QString::~QString(&local_44);
+    QString::~QString(&local_48);
+    QString::~QString(&local_58);
+    QString::~QString(&local_60);
+    if (((*(int *)(param_1 + 0x10) != 0) && (*(int *)(*(int *)(param_1 + 0x10) + 4) != 0)) &&
+       (*(int *)(param_1 + 0x14) != 0)) {
+      QThread::quit(*(undefined4 *)(param_1 + 0x20));
+      if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+        uVar12 = 0;
+      }
+      else {
+        uVar12 = *(undefined4 *)(param_1 + 0x14);
+      }
+      QObject::deleteLater(uVar12);
+      QThread::wait(*(undefined4 *)(param_1 + 0x20),0xffffffff);
+      piVar4 = *(int **)(param_1 + 0x10);
+      *(undefined4 *)(param_1 + 0x10) = 0;
+      *(undefined4 *)(param_1 + 0x14) = 0;
+      if (piVar4 != (int *)0x0) {
+        DataMemoryBarrier(0xf);
+        do {
+          iVar7 = *piVar4;
+          bVar1 = (bool)hasExclusiveAccess(piVar4);
+        } while (!bVar1);
+        *piVar4 = iVar7 + -1;
+        DataMemoryBarrier(0xf);
+        if (iVar7 + -1 == 0) {
+          operator delete();
+        }
+      }
+    }
+    local_48 = (int *)*param_3;
+    if (1 < *local_48 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_48);
+      } while (!bVar1);
+      *local_48 = *local_48 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    local_44 = (int *)param_3[1];
+    local_40 = (int *)param_3[2];
+    if (1 < *local_40 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_40);
+      } while (!bVar1);
+      *local_40 = *local_40 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    local_3c = (int *)param_3[3];
+    if (1 < *local_3c + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_3c);
+      } while (!bVar1);
+      *local_3c = *local_3c + 1;
+      DataMemoryBarrier(0xf);
+    }
+    local_38 = (int *)param_3[4];
+    if (1 < *local_38 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_38);
+      } while (!bVar1);
+      *local_38 = *local_38 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    local_34 = (int *)param_3[5];
+    if (1 < *local_34 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_34);
+      } while (!bVar1);
+      *local_34 = *local_34 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    local_30 = (int *)param_3[6];
+    if (1 < *local_30 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_30);
+      } while (!bVar1);
+      *local_30 = *local_30 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    uVar12 = operator new(0xf0);
+    MqttRunner::MqttRunner(uVar12,&local_48,1,1,0);
+    uVar3 = QtSharedPointer::ExternalRefCountData::getAndRef(uVar12);
+    piVar4 = *(int **)(param_1 + 0x10);
+    *(undefined4 *)(param_1 + 0x14) = uVar12;
+    *(undefined4 *)(param_1 + 0x10) = uVar3;
+    if (piVar4 != (int *)0x0) {
+      DataMemoryBarrier(0xf);
+      do {
+        iVar7 = *piVar4;
+        bVar1 = (bool)hasExclusiveAccess(piVar4);
+      } while (!bVar1);
+      *piVar4 = iVar7 + -1;
+      DataMemoryBarrier(0xf);
+      if (iVar7 + -1 == 0) {
+        operator delete(piVar4);
+      }
+    }
+    connectionConfig::~connectionConfig(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    QObject::moveToThread(uVar12,*(undefined4 *)(param_1 + 0x20));
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_1b8 = *(undefined4 *)(iVar9 + DAT_00255a68);
+    local_1b4 = 0;
+    local_1b0 = *(undefined4 *)(iVar9 + DAT_00255a6c);
+    local_1ac = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    iVar7 = DAT_00255a70;
+    *puVar5 = 1;
+    uVar3 = *(undefined4 *)(iVar9 + iVar7);
+    puVar5[2] = local_1b0;
+    puVar5[1] = uVar3;
+    puVar5[3] = local_1ac;
+    uVar3 = *(undefined4 *)(iVar9 + DAT_00255a74);
+    QObject::connectImpl
+              (&local_48,uVar12,&local_1b8,param_1,&local_1b0,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_1a8 = *(undefined4 *)(iVar9 + DAT_00255a78);
+    local_1a4 = 0;
+    local_1a0 = *(undefined4 *)(iVar9 + DAT_00255a7c);
+    local_19c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    iVar7 = DAT_00255a80;
+    *puVar5 = 1;
+    uVar6 = *(undefined4 *)(iVar9 + iVar7);
+    puVar5[2] = local_1a0;
+    puVar5[1] = uVar6;
+    puVar5[3] = local_19c;
+    QObject::connectImpl
+              (&local_48,uVar12,&local_1a8,param_1,&local_1a0,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_198 = *(undefined4 *)(iVar9 + DAT_00255a84);
+    local_194 = 0;
+    local_190 = *(undefined4 *)(iVar9 + DAT_00255a88);
+    local_18c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    iVar7 = DAT_00255a8c;
+    *puVar5 = 1;
+    uVar6 = *(undefined4 *)(iVar9 + iVar7);
+    puVar5[3] = local_18c;
+    puVar5[1] = uVar6;
+    puVar5[2] = local_190;
+    QObject::connectImpl
+              (&local_48,uVar12,&local_198,param_1,&local_190,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_188 = *(undefined4 *)(iVar9 + DAT_00255a90);
+    local_184 = 0;
+    local_180 = *(undefined4 *)(iVar9 + DAT_00255a94);
+    local_17c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    iVar7 = DAT_00255a98;
+    *puVar5 = 1;
+    uVar8 = *(undefined4 *)(iVar9 + iVar7);
+    puVar5[3] = local_17c;
+    puVar5[1] = uVar8;
+    puVar5[2] = local_180;
+    QObject::connectImpl
+              (&local_48,uVar12,&local_188,param_1,&local_180,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_178 = *(undefined4 *)(iVar9 + DAT_00255a9c);
+    local_174 = 0;
+    local_170 = *(undefined4 *)(iVar9 + DAT_00255aa0);
+    local_16c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    puVar5[3] = local_16c;
+    puVar5[2] = local_170;
+    *puVar5 = 1;
+    puVar5[1] = uVar8;
+    QObject::connectImpl
+              (&local_48,uVar12,&local_178,param_1,&local_170,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_168 = *(undefined4 *)(iVar9 + DAT_00255aa4);
+    local_164 = 0;
+    local_160 = *(undefined4 *)(iVar9 + DAT_00255aa8);
+    local_15c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    puVar5[3] = local_15c;
+    puVar5[2] = local_160;
+    *puVar5 = 1;
+    puVar5[1] = uVar6;
+    QObject::connectImpl
+              (&local_48,uVar12,&local_168,param_1,&local_160,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_158 = *(undefined4 *)(iVar9 + DAT_00255aac);
+    local_154 = 0;
+    local_150 = *(undefined4 *)(iVar9 + DAT_00255ab0);
+    local_14c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    iVar7 = DAT_00255ab4;
+    *puVar5 = 1;
+    uVar3 = *(undefined4 *)(iVar9 + iVar7);
+    puVar5[2] = local_150;
+    puVar5[1] = uVar3;
+    puVar5[3] = local_14c;
+    uVar3 = *(undefined4 *)(iVar9 + DAT_00255ab8);
+    QObject::connectImpl
+              (&local_48,param_1,&local_158,uVar12,&local_150,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    uVar12 = *(undefined4 *)(param_1 + 0x20);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar6 = 0;
+    }
+    else {
+      uVar6 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_148 = *(undefined4 *)(iVar9 + DAT_00255abc);
+    local_144 = 0;
+    local_140 = *(undefined4 *)(iVar9 + DAT_00255ac0);
+    local_13c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    iVar7 = DAT_00255ac4;
+    *puVar5 = 1;
+    uVar8 = *(undefined4 *)(iVar9 + iVar7);
+    puVar5[1] = uVar8;
+    puVar5[2] = local_140;
+    puVar5[3] = local_13c;
+    uVar11 = *(undefined4 *)(iVar9 + DAT_00255ac8);
+    QObject::connectImpl
+              (&local_48,uVar12,&local_148,uVar6,&local_140,puVar5,0,0,uVar11);
+    QMetaObject::Connection::~Connection(&local_48);
+    uVar12 = *(undefined4 *)(param_1 + 0x20);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      local_1bc = 0;
+    }
+    else {
+      local_1bc = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_138 = *(undefined4 *)(iVar9 + DAT_00255acc);
+    local_134 = 0;
+    local_130 = *(undefined4 *)(iVar9 + DAT_00255ad0);
+    local_12c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    iVar7 = DAT_00255ad4;
+    *puVar5 = 1;
+    uVar6 = *(undefined4 *)(iVar9 + iVar7);
+    puVar5[3] = local_12c;
+    puVar5[1] = uVar6;
+    puVar5[2] = local_130;
+    QObject::connectImpl
+              (&local_48,uVar12,&local_138,local_1bc,&local_130,puVar5,0,0,uVar11);
+    QMetaObject::Connection::~Connection(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_128 = *(undefined4 *)(iVar9 + DAT_00257614);
+    local_124 = 0;
+    local_120 = *(undefined4 *)(iVar9 + DAT_00257618);
+    local_11c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    puVar5[3] = local_11c;
+    puVar5[2] = local_120;
+    puVar5[1] = uVar8;
+    *puVar5 = 1;
+    QObject::connectImpl
+              (&local_48,param_1,&local_128,uVar12,&local_120,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    if ((*(int *)(param_1 + 0x10) == 0) || (*(int *)(*(int *)(param_1 + 0x10) + 4) == 0)) {
+      uVar12 = 0;
+    }
+    else {
+      uVar12 = *(undefined4 *)(param_1 + 0x14);
+    }
+    local_118 = *(undefined4 *)(iVar9 + DAT_0025761c);
+    local_114 = 0;
+    local_110 = *(undefined4 *)(iVar9 + DAT_00257620);
+    local_10c = 0;
+    puVar5 = (undefined4 *)operator new(0x10);
+    iVar7 = DAT_00257624;
+    *puVar5 = 1;
+    uVar6 = *(undefined4 *)(iVar9 + iVar7);
+    puVar5[3] = local_10c;
+    puVar5[2] = local_110;
+    puVar5[1] = uVar6;
+    uVar15 = 0;
+    QObject::connectImpl
+              (&local_48,param_1,&local_118,uVar12,&local_110,puVar5,0,0,uVar3);
+    QMetaObject::Connection::~Connection(&local_48);
+    QThread::start(*(undefined4 *)(param_1 + 0x20),7);
+    QVariant::QVariant(&local_48,param_3);
+    uVar12 = *(undefined4 *)(iVar9 + DAT_00257628);
+    QSettings::setValue(uVar12,DAT_0025762c + 0x256c38,&local_48);
+    QVariant::~QVariant(&local_48);
+    QVariant::QVariant(&local_48,param_3[1]);
+    QSettings::setValue(uVar12,DAT_00257630 + 0x256c6c,&local_48);
+    QVariant::~QVariant(&local_48);
+    QVariant::QVariant(&local_48,param_3 + 4);
+    QSettings::setValue(uVar12,DAT_00257634 + 0x256c9c,&local_48);
+    QVariant::~QVariant(&local_48);
+    QVariant::QVariant(&local_48,param_3 + 2);
+    QSettings::setValue(uVar12,DAT_00257638 + 0x256ccc,&local_48);
+    QVariant::~QVariant(&local_48);
+    QVariant::QVariant(&local_48,param_3 + 3);
+    QSettings::setValue(uVar12,DAT_0025763c + 0x256cfc,&local_48);
+    QVariant::~QVariant(&local_48);
+    QVariant::QVariant(&local_48,param_3 + 5);
+    QSettings::setValue(uVar12,DAT_00257640 + 0x256d2c,&local_48);
+    QVariant::~QVariant(&local_48);
+    QVariant::QVariant(&local_48,param_3 + 6);
+    QSettings::setValue(uVar12,DAT_00257644 + 0x256d5c,&local_48);
+    QVariant::~QVariant(&local_48);
+    local_70 = *(int **)(iVar9 + DAT_00257648);
+    QMetaObject::tr(&local_68,uVar3,DAT_0025764c + 0x256d6c,0,0xffffffff);
+    local_50 = (int *)*param_3;
+    if (1 < *local_50 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_50);
+      } while (!bVar1);
+      *local_50 = *local_50 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    piVar4 = (int *)operator new(0x10);
+    QObject::QObject(piVar4,0);
+    iVar7 = DAT_00257654;
+    iVar2 = *(int *)(iVar9 + DAT_00257650);
+    *piVar4 = iVar2 + 8;
+    iVar7 = *(int *)(iVar9 + iVar7);
+    piVar4[2] = iVar7;
+    piVar4[3] = iVar7;
+    QString::operator=(piVar4 + 2,&local_68);
+    QString::operator=(piVar4 + 3,&local_50);
+    local_48 = piVar4;
+    QList<QObject*>::append(&local_70,&local_48);
+    QString::~QString(&local_50);
+    QString::~QString(&local_68);
+    QMetaObject::tr(&local_60,uVar3,DAT_00257658 + 0x256e30,0,0xffffffff);
+    local_50 = (int *)param_3[5];
+    if (1 < *local_50 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_50);
+      } while (!bVar1);
+      *local_50 = *local_50 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    piVar4 = (int *)operator new(0x10);
+    QObject::QObject(piVar4,0);
+    *piVar4 = iVar2 + 8;
+    piVar4[2] = iVar7;
+    piVar4[3] = iVar7;
+    QString::operator=(piVar4 + 2,&local_60);
+    QString::operator=(piVar4 + 3,&local_50);
+    local_48 = piVar4;
+    QList<QObject*>::append(&local_70,&local_48);
+    QString::~QString(&local_50);
+    QString::~QString(&local_60);
+    uVar14 = 0xffff;
+    QMetaObject::tr(&local_58,uVar3,DAT_0025765c + 0x256ee0,0,0xffffffff);
+    local_50 = (int *)param_3[6];
+    if (1 < *local_50 + 1U) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_50);
+      } while (!bVar1);
+      *local_50 = *local_50 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    piVar4 = (int *)operator new(0x10);
+    QObject::QObject(piVar4,0);
+    piVar4[2] = iVar7;
+    *piVar4 = iVar2 + 8;
+    piVar4[3] = iVar7;
+    QString::operator=(piVar4 + 2,&local_58);
+    QString::operator=(piVar4 + 3,&local_50);
+    local_48 = piVar4;
+    QList<QObject*>::append(&local_70,&local_48);
+    QString::~QString(&local_50);
+    QString::~QString(&local_58);
+    local_50 = local_70;
+    if (*local_70 == 0) {
+      QListData::detach(&local_50,local_70[1]);
+      piVar4 = local_50 + local_50[2] + 4;
+      if ((piVar4 != local_70 + local_70[2] + 4) &&
+         (__n = (int)local_50 + ((local_50[3] + 4) * 4 - (int)piVar4), 3 < (int)__n)) {
+        memcpy(piVar4,local_70 + local_70[2] + 4,__n);
+      }
+    }
+    else if (*local_70 != -1) {
+      DataMemoryBarrier(0xf);
+      do {
+        bVar1 = (bool)hasExclusiveAccess(local_70);
+      } while (!bVar1);
+      *local_70 = *local_70 + 1;
+      DataMemoryBarrier(0xf);
+    }
+    piVar4 = (int *)GlobalController::getInstance();
+    iVar7 = *piVar4;
+    if (*(int **)(iVar7 + 0x88) != local_50) {
+      QList<QObject*>::QList(&local_48,&local_50);
+      piVar4 = *(int **)(iVar7 + 0x88);
+      *(int **)(iVar7 + 0x88) = local_48;
+      local_48 = piVar4;
+      if (*piVar4 == 0) {
+LAB_00257340:
+        QListData::dispose(piVar4);
+      }
+      else if (*piVar4 != -1) {
+        DataMemoryBarrier(0xf);
+        do {
+          iVar7 = *piVar4;
+          bVar1 = (bool)hasExclusiveAccess(piVar4);
+        } while (!bVar1);
+        *piVar4 = iVar7 + -1;
+        DataMemoryBarrier(0xf);
+        if (iVar7 + -1 == 0) goto LAB_00257340;
+      }
+    }
+    puVar5 = (undefined4 *)GlobalController::getInstance();
+    GlobalController::thirdMqttStateChanged(*puVar5);
+    if (*local_50 == 0) {
+LAB_002572e4:
+      QListData::dispose(local_50);
+    }
+    else if (*local_50 != -1) {
+      DataMemoryBarrier(0xf);
+      do {
+        iVar7 = *local_50;
+        bVar1 = (bool)hasExclusiveAccess(local_50);
+      } while (!bVar1);
+      *local_50 = iVar7 + -1;
+      DataMemoryBarrier(0xf);
+      if (iVar7 + -1 == 0) goto LAB_002572e4;
+    }
+    if (*local_70 == 0) {
+LAB_002570b0:
+      QListData::dispose(local_70);
+    }
+    else if (*local_70 != -1) {
+      DataMemoryBarrier(0xf);
+      do {
+        iVar7 = *local_70;
+        bVar1 = (bool)hasExclusiveAccess(local_70);
+      } while (!bVar1);
+      *local_70 = iVar7 + -1;
+      DataMemoryBarrier(0xf);
+      if (iVar7 + -1 == 0) goto LAB_002570b0;
+    }
+  }
   local_98 = *(int **)(DAT_00255a14 + 0x2550e8);
   if (1 < *local_98 + 1U) {
     DataMemoryBarrier(0xf);
@@ -560,43 +1206,38 @@ LAB_002570f8:
   local_90 = (int *)QString::fromAscii_helper(DAT_00255a18 + 0x25513c,0x16);
   LOG::LOG(&local_48,&local_98,&local_90);
   local_88 = (int *)QString::fromAscii_helper(DAT_00255a1c + 0x25514c,0x5e);
-  QString::arg(&local_80,&local_88,param_2,0,CONCAT22(uVar12,0x20));
-  uVar12 = 0;
+  QString::arg(&local_80,&local_88,param_2,0,CONCAT22(uVar14,0x20));
+  uVar14 = 0;
   QString::arg
-            (&local_78,&local_80,param_2[1],(int)param_2[1] >> 0x1f,0,10,CONCAT22(uVar13,0x20));
-  QString::arg(&local_70,&local_78,param_2 + 4,0,CONCAT22(uVar12,0x20));
+            (&local_78,&local_80,param_2[1],(int)param_2[1] >> 0x1f,0,10,CONCAT22(uVar15,0x20));
+  QString::arg(&local_70,&local_78,param_2 + 4,0,CONCAT22(uVar14,0x20));
   QString::arg(&local_68,&local_70,param_2 + 2,0,0x20);
   QString::arg(&local_60,&local_68,param_2 + 3,0,0x20);
   QString::arg(&local_58,&local_60,param_2 + 6,0,0x20);
   QString::arg(&local_50,&local_58,param_2 + 5,0,0x20);
+  LOG::info(&local_48,&local_50);
   if (*local_50 == 0) {
 LAB_00257244:
     QArrayData::deallocate(local_50,2,4);
-    ppiVar6 = extraout_r1_02;
   }
-  else {
-    ppiVar6 = &local_50;
-    if (*local_50 != -1) {
-      DataMemoryBarrier(0xf);
-      do {
-        iVar7 = *local_50;
-        bVar1 = (bool)hasExclusiveAccess(local_50);
-      } while (!bVar1);
-      *local_50 = iVar7 + -1;
-      DataMemoryBarrier(0xf);
-      if (iVar7 + -1 == 0) goto LAB_00257244;
-    }
+  else if (*local_50 != -1) {
+    DataMemoryBarrier(0xf);
+    do {
+      iVar7 = *local_50;
+      bVar1 = (bool)hasExclusiveAccess(local_50);
+    } while (!bVar1);
+    *local_50 = iVar7 + -1;
+    DataMemoryBarrier(0xf);
+    if (iVar7 + -1 == 0) goto LAB_00257244;
   }
   if (*local_58 == 0) {
 LAB_002571fc:
     QArrayData::deallocate(local_58,2,4);
     iVar7 = *local_60;
-    ppiVar6 = extraout_r1;
     if (iVar7 != 0) goto LAB_00255308;
 LAB_00257218:
     QArrayData::deallocate(local_60,2,4);
     iVar7 = *local_68;
-    ppiVar6 = extraout_r1_00;
     if (iVar7 == 0) goto LAB_00257234;
 LAB_00255348:
     if (iVar7 != -1) {
@@ -638,9 +1279,8 @@ LAB_00255308:
     if (iVar7 != 0) goto LAB_00255348;
 LAB_00257234:
     QArrayData::deallocate(local_68,2,4);
-    ppiVar6 = extraout_r1_01;
   }
-  QString::~QString(&local_70,ppiVar6);
+  QString::~QString(&local_70);
   if (*local_78 == 0) {
 LAB_00257264:
     QArrayData::deallocate(local_78,2,4);
@@ -686,44 +1326,44 @@ LAB_00257254:
   }
   QArrayData::deallocate(local_98,2,4);
 LAB_00255460:
-  local_48 = (int *)*param_2;
-  if (((((local_48[1] != 0) && (*(int *)(param_2[2] + 4) != 0)) && (*(int *)(param_2[3] + 4) != 0))
-      && ((*(int *)(param_2[4] + 4) != 0 && (*(int *)(param_2[5] + 4) != 0)))) &&
-     (*(int *)(param_2[6] + 4) != 0)) {
+  piVar4 = (int *)*param_2;
+  if ((((piVar4[1] != 0) && (*(int *)(param_2[2] + 4) != 0)) && (*(int *)(param_2[3] + 4) != 0)) &&
+     (((*(int *)(param_2[4] + 4) != 0 && (*(int *)(param_2[5] + 4) != 0)) &&
+      (*(int *)(param_2[6] + 4) != 0)))) {
     if (((*(int *)(param_1 + 8) != 0) && (*(int *)(*(int *)(param_1 + 8) + 4) != 0)) &&
        (*(int *)(param_1 + 0xc) != 0)) {
       QThread::quit(*(undefined4 *)(param_1 + 0x18));
       if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-        uVar2 = 0;
+        uVar3 = 0;
       }
       else {
-        uVar2 = *(undefined4 *)(param_1 + 0xc);
+        uVar3 = *(undefined4 *)(param_1 + 0xc);
       }
-      QObject::deleteLater(uVar2);
+      QObject::deleteLater(uVar3);
       QThread::wait(*(undefined4 *)(param_1 + 0x18),0xffffffff);
-      piVar3 = *(int **)(param_1 + 8);
+      piVar4 = *(int **)(param_1 + 8);
       *(undefined4 *)(param_1 + 8) = 0;
       *(undefined4 *)(param_1 + 0xc) = 0;
-      if (piVar3 != (int *)0x0) {
+      if (piVar4 != (int *)0x0) {
         DataMemoryBarrier(0xf);
         do {
-          iVar7 = *piVar3;
-          bVar1 = (bool)hasExclusiveAccess(piVar3);
+          iVar7 = *piVar4;
+          bVar1 = (bool)hasExclusiveAccess(piVar4);
         } while (!bVar1);
-        *piVar3 = iVar7 + -1;
+        *piVar4 = iVar7 + -1;
         DataMemoryBarrier(0xf);
         if (iVar7 + -1 == 0) {
           operator delete();
         }
       }
-      local_48 = (int *)*param_2;
+      piVar4 = (int *)*param_2;
     }
-    if (1 < *local_48 + 1U) {
+    if (1 < *piVar4 + 1U) {
       DataMemoryBarrier(0xf);
       do {
-        bVar1 = (bool)hasExclusiveAccess(local_48);
+        bVar1 = (bool)hasExclusiveAccess(piVar4);
       } while (!bVar1);
-      *local_48 = *local_48 + 1;
+      *piVar4 = *piVar4 + 1;
       DataMemoryBarrier(0xf);
     }
     local_44 = (int *)param_2[1];
@@ -772,37 +1412,38 @@ LAB_00255460:
       *local_30 = *local_30 + 1;
       DataMemoryBarrier(0xf);
     }
-    uVar2 = operator new(0xf0);
-    MqttRunner::MqttRunner(uVar2,&local_48,1,0,0);
-    uVar4 = QtSharedPointer::ExternalRefCountData::getAndRef(uVar2);
-    piVar3 = *(int **)(param_1 + 8);
-    *(undefined4 *)(param_1 + 0xc) = uVar2;
-    *(undefined4 *)(param_1 + 8) = uVar4;
-    if (piVar3 != (int *)0x0) {
+    local_48 = piVar4;
+    uVar3 = operator new(0xf0);
+    MqttRunner::MqttRunner(uVar3,&local_48,1,0,0);
+    uVar6 = QtSharedPointer::ExternalRefCountData::getAndRef(uVar3);
+    piVar4 = *(int **)(param_1 + 8);
+    *(undefined4 *)(param_1 + 0xc) = uVar3;
+    *(undefined4 *)(param_1 + 8) = uVar6;
+    if (piVar4 != (int *)0x0) {
       DataMemoryBarrier(0xf);
       do {
-        iVar7 = *piVar3;
-        bVar1 = (bool)hasExclusiveAccess(piVar3);
+        iVar7 = *piVar4;
+        bVar1 = (bool)hasExclusiveAccess(piVar4);
       } while (!bVar1);
-      *piVar3 = iVar7 + -1;
+      *piVar4 = iVar7 + -1;
       DataMemoryBarrier(0xf);
       if (iVar7 + -1 == 0) {
-        operator delete(piVar3);
+        operator delete(piVar4);
       }
     }
     connectionConfig::~connectionConfig(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
-    QObject::moveToThread(uVar2,*(undefined4 *)(param_1 + 0x18));
+    QObject::moveToThread(uVar3,*(undefined4 *)(param_1 + 0x18));
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_108 = *(undefined4 *)(iVar9 + DAT_00255a68);
     local_104 = 0;
@@ -811,19 +1452,19 @@ LAB_00255460:
     puVar5 = (undefined4 *)operator new(0x10);
     iVar7 = DAT_00255a70;
     *puVar5 = 1;
-    uVar4 = *(undefined4 *)(iVar9 + iVar7);
+    uVar6 = *(undefined4 *)(iVar9 + iVar7);
     puVar5[2] = local_100;
-    puVar5[1] = uVar4;
+    puVar5[1] = uVar6;
     puVar5[3] = local_fc;
-    uVar4 = *(undefined4 *)(iVar9 + DAT_00255a74);
+    uVar6 = *(undefined4 *)(iVar9 + DAT_00255a74);
     QObject::connectImpl
-              (&local_48,uVar2,&local_108,param_1,&local_100,puVar5,0,0,uVar4);
+              (&local_48,uVar3,&local_108,param_1,&local_100,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_f8 = *(undefined4 *)(iVar9 + DAT_00255a78);
     local_f4 = 0;
@@ -837,13 +1478,13 @@ LAB_00255460:
     puVar5[1] = uVar8;
     puVar5[3] = local_ec;
     QObject::connectImpl
-              (&local_48,uVar2,&local_f8,param_1,&local_f0,puVar5,0,0,uVar4);
+              (&local_48,uVar3,&local_f8,param_1,&local_f0,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_e8 = *(undefined4 *)(iVar9 + DAT_00255a84);
     local_e4 = 0;
@@ -857,13 +1498,13 @@ LAB_00255460:
     puVar5[1] = uVar8;
     puVar5[2] = local_e0;
     QObject::connectImpl
-              (&local_48,uVar2,&local_e8,param_1,&local_e0,puVar5,0,0,uVar4);
+              (&local_48,uVar3,&local_e8,param_1,&local_e0,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_d8 = *(undefined4 *)(iVar9 + DAT_00255a90);
     local_d4 = 0;
@@ -872,18 +1513,18 @@ LAB_00255460:
     puVar5 = (undefined4 *)operator new(0x10);
     iVar7 = DAT_00255a98;
     *puVar5 = 1;
-    uVar10 = *(undefined4 *)(iVar9 + iVar7);
+    uVar11 = *(undefined4 *)(iVar9 + iVar7);
     puVar5[3] = local_cc;
-    puVar5[1] = uVar10;
+    puVar5[1] = uVar11;
     puVar5[2] = local_d0;
     QObject::connectImpl
-              (&local_48,uVar2,&local_d8,param_1,&local_d0,puVar5,0,0,uVar4);
+              (&local_48,uVar3,&local_d8,param_1,&local_d0,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_c8 = *(undefined4 *)(iVar9 + DAT_00255a9c);
     local_c4 = 0;
@@ -893,15 +1534,15 @@ LAB_00255460:
     puVar5[3] = local_bc;
     puVar5[2] = local_c0;
     *puVar5 = 1;
-    puVar5[1] = uVar10;
+    puVar5[1] = uVar11;
     QObject::connectImpl
-              (&local_48,uVar2,&local_c8,param_1,&local_c0,puVar5,0,0,uVar4);
+              (&local_48,uVar3,&local_c8,param_1,&local_c0,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_b8 = *(undefined4 *)(iVar9 + DAT_00255aa4);
     local_b4 = 0;
@@ -913,13 +1554,13 @@ LAB_00255460:
     *puVar5 = 1;
     puVar5[1] = uVar8;
     QObject::connectImpl
-              (&local_48,uVar2,&local_b8,param_1,&local_b0,puVar5,0,0,uVar4);
+              (&local_48,uVar3,&local_b8,param_1,&local_b0,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_a8 = *(undefined4 *)(iVar9 + DAT_00255aac);
     local_a4 = 0;
@@ -928,15 +1569,15 @@ LAB_00255460:
     puVar5 = (undefined4 *)operator new(0x10);
     iVar7 = DAT_00255ab4;
     *puVar5 = 1;
-    uVar4 = *(undefined4 *)(iVar9 + iVar7);
+    uVar6 = *(undefined4 *)(iVar9 + iVar7);
     puVar5[2] = local_a0;
-    puVar5[1] = uVar4;
+    puVar5[1] = uVar6;
     puVar5[3] = local_9c;
-    uVar4 = *(undefined4 *)(iVar9 + DAT_00255ab8);
+    uVar6 = *(undefined4 *)(iVar9 + DAT_00255ab8);
     QObject::connectImpl
-              (&local_48,param_1,&local_a8,uVar2,&local_a0,puVar5,0,0,uVar4);
+              (&local_48,param_1,&local_a8,uVar3,&local_a0,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
-    uVar2 = *(undefined4 *)(param_1 + 0x18);
+    uVar3 = *(undefined4 *)(param_1 + 0x18);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
       uVar8 = 0;
     }
@@ -950,15 +1591,15 @@ LAB_00255460:
     puVar5 = (undefined4 *)operator new(0x10);
     iVar7 = DAT_00255ac4;
     *puVar5 = 1;
-    uVar11 = *(undefined4 *)(iVar9 + iVar7);
+    uVar13 = *(undefined4 *)(iVar9 + iVar7);
     puVar5[2] = local_90;
     puVar5[3] = local_8c;
-    puVar5[1] = uVar11;
-    uVar10 = *(undefined4 *)(iVar9 + DAT_00255ac8);
+    puVar5[1] = uVar13;
+    uVar11 = *(undefined4 *)(iVar9 + DAT_00255ac8);
     QObject::connectImpl
-              (&local_48,uVar2,&local_98,uVar8,&local_90,puVar5,0,0,uVar10);
+              (&local_48,uVar3,&local_98,uVar8,&local_90,puVar5,0,0,uVar11);
     QMetaObject::Connection::~Connection(&local_48);
-    uVar2 = *(undefined4 *)(param_1 + 0x18);
+    uVar3 = *(undefined4 *)(param_1 + 0x18);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
       local_1ec = 0;
     }
@@ -977,49 +1618,49 @@ LAB_00255460:
     puVar5[1] = uVar8;
     puVar5[3] = local_7c;
     QObject::connectImpl
-              (&local_48,uVar2,&local_88,local_1ec,&local_80,puVar5,0,0,uVar10);
+              (&local_48,uVar3,&local_88,local_1ec,&local_80,puVar5,0,0,uVar11);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_78 = *(int **)(iVar9 + DAT_00255a24);
     local_74 = 0;
     local_70 = *(int **)(iVar9 + DAT_00255a28);
     local_6c = 0;
     puVar5 = (undefined4 *)operator new(0x10);
-    puVar5[1] = uVar11;
+    puVar5[1] = uVar13;
     puVar5[2] = local_70;
     *puVar5 = 1;
     puVar5[3] = local_6c;
     QObject::connectImpl
-              (&local_48,param_1,&local_78,uVar2,&local_70,puVar5,0,0,uVar4);
+              (&local_48,param_1,&local_78,uVar3,&local_70,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_68 = *(int **)(iVar9 + DAT_00255a2c);
     local_64 = 0;
     local_60 = *(int **)(iVar9 + DAT_00255a30);
     local_5c = 0;
     puVar5 = (undefined4 *)operator new(0x10);
-    puVar5[1] = uVar11;
+    puVar5[1] = uVar13;
     puVar5[2] = local_60;
     *puVar5 = 1;
     puVar5[3] = local_5c;
     QObject::connectImpl
-              (&local_48,param_1,&local_68,uVar2,&local_60,puVar5,0,0,uVar4);
+              (&local_48,param_1,&local_68,uVar3,&local_60,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     if ((*(int *)(param_1 + 8) == 0) || (*(int *)(*(int *)(param_1 + 8) + 4) == 0)) {
-      uVar2 = 0;
+      uVar3 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(param_1 + 0xc);
+      uVar3 = *(undefined4 *)(param_1 + 0xc);
     }
     local_58 = *(int **)(iVar9 + DAT_00255a34);
     local_54 = 0;
@@ -1032,29 +1673,29 @@ LAB_00255460:
     puVar5[2] = local_50;
     puVar5[3] = local_4c;
     QObject::connectImpl
-              (&local_48,param_1,&local_58,uVar2,&local_50,puVar5,0,0,uVar4);
+              (&local_48,param_1,&local_58,uVar3,&local_50,puVar5,0,0,uVar6);
     QMetaObject::Connection::~Connection(&local_48);
     QThread::start(*(undefined4 *)(param_1 + 0x18),7);
     QVariant::QVariant(&local_48,param_2);
-    QSettings::setValue();
+    QSettings::setValue(uVar12,DAT_00255a40 + 0x25605c,&local_48);
     QVariant::~QVariant(&local_48);
     QVariant::QVariant(&local_48,param_2[1]);
-    QSettings::setValue();
+    QSettings::setValue(uVar12,DAT_00255a44 + 0x25608c,&local_48);
     QVariant::~QVariant(&local_48);
     QVariant::QVariant(&local_48,param_2 + 4);
-    QSettings::setValue();
+    QSettings::setValue(uVar12,DAT_00255a48 + 0x2560bc,&local_48);
     QVariant::~QVariant(&local_48);
     QVariant::QVariant(&local_48,param_2 + 2);
-    QSettings::setValue();
+    QSettings::setValue(uVar12,DAT_00255a4c + 0x2560ec,&local_48);
     QVariant::~QVariant(&local_48);
     QVariant::QVariant(&local_48,param_2 + 3);
-    QSettings::setValue();
+    QSettings::setValue(uVar12,DAT_00255a50 + 0x25611c,&local_48);
     QVariant::~QVariant(&local_48);
     QVariant::QVariant(&local_48,param_2 + 5);
-    QSettings::setValue();
+    QSettings::setValue(uVar12,DAT_00255a54 + 0x25614c,&local_48);
     QVariant::~QVariant(&local_48);
     QVariant::QVariant(&local_48,param_2 + 6);
-    QSettings::setValue();
+    QSettings::setValue(uVar12,DAT_00255a58 + 0x25617c,&local_48);
     QVariant::~QVariant(&local_48);
   }
   return;

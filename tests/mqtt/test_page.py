@@ -9,7 +9,7 @@ from PyQt5.QtQuick import QQuickView
 from PyQt5.QtTest import QTest
 
 root = Path(__file__).resolve().parents[2]
-src = (root/'Modules/ThirdMQTT/ThirdMqttPage.qml').read_text()
+src = (root/'src/resources/Modules/ThirdMQTT/ThirdMqttPage.qml').read_text()
 src = src.replace('import Qing.Snow 1.0','').replace('import LocalMqtt 1.0','')
 src = src.replace('global.thirdMqttState === Global.THIRD_CONNECTED','true')
 src = src.replace('BrokerSettings {','''QtObject {

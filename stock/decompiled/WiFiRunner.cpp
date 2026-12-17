@@ -1811,18 +1811,17 @@ LAB_002081e4:
 }
 
 // 0x00208420  WiFiRunner::verifyNetwork()
-/* WARNING: Removing unreachable block (ram,0x0020859c) */
-/* WARNING: Removing unreachable block (ram,0x002085d0) */
-/* WARNING: Removing unreachable block (ram,0x00208604) */
-
-undefined4 WiFiRunner::verifyNetwork(int param_1)
+int WiFiRunner::verifyNetwork(int param_1)
 
 {
   bool bVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
   int iVar4;
-  int *local_48 [3];
+  int iVar5;
+  int *local_48;
+  undefined1 auStack_44 [4];
+  undefined1 auStack_40 [4];
   int *local_3c;
   undefined4 local_38;
   undefined4 local_34;
@@ -1848,31 +1847,67 @@ undefined4 WiFiRunner::verifyNetwork(int param_1)
   QString::~QString(&local_38);
   QString::~QString(&local_3c);
   iVar2 = qrand();
-  iVar3 = *(int *)(param_1 + 0x28);
-  iVar4 = *(int *)(iVar3 + 0xc) - *(int *)(iVar3 + 8);
-  local_48[0] = *(int **)(iVar3 + ((iVar2 - (iVar2 / iVar4) * iVar4) + *(int *)(iVar3 + 8) + 4) * 4)
-  ;
-  if (1 < *local_48[0] + 1U) {
+  iVar4 = *(int *)(param_1 + 0x28);
+  iVar5 = *(int *)(iVar4 + 0xc) - *(int *)(iVar4 + 8);
+  local_48 = *(int **)(iVar4 + ((iVar2 - (iVar2 / iVar5) * iVar5) + *(int *)(iVar4 + 8) + 4) * 4);
+  if (1 < *local_48 + 1U) {
     DataMemoryBarrier(0xf);
     do {
-      bVar1 = (bool)hasExclusiveAccess(local_48[0]);
+      bVar1 = (bool)hasExclusiveAccess(local_48);
     } while (!bVar1);
-    *local_48[0] = *local_48[0] + 1;
+    *local_48 = *local_48 + 1;
     DataMemoryBarrier(0xf);
   }
-  if (1 < *local_48[0] + 1U) {
+  if (1 < *local_48 + 1U) {
     DataMemoryBarrier(0xf);
     do {
-      bVar1 = (bool)hasExclusiveAccess(local_48[0]);
+      bVar1 = (bool)hasExclusiveAccess(local_48);
     } while (!bVar1);
-    *local_48[0] = *local_48[0] + 1;
+    *local_48 = *local_48 + 1;
     DataMemoryBarrier(0xf);
   }
-  local_30 = local_48[0];
-  QString::~QString(&local_30,&local_30,1);
-  QTimer::stop(*(undefined4 *)(param_1 + 0x20));
-  QString::~QString(local_48);
-  return 1;
+  local_30 = local_48;
+  iVar2 = WiFiRunner::checkPing(param_1,&local_30,1);
+  QString::~QString(&local_30);
+  if (iVar2 == 0) {
+    iVar4 = *(int *)(param_1 + 0x50) + 1;
+    *(int *)(param_1 + 0x50) = iVar4;
+    if (3 < iVar4) {
+      QDateTime::currentDateTime(auStack_44);
+      iVar4 = QDateTime::toTime_t(auStack_44);
+      iVar5 = *(int *)(param_1 + 0x54);
+      QDateTime::~QDateTime(auStack_44);
+      if (0x3c < (uint)(iVar4 - iVar5)) {
+        local_34 = *(undefined4 *)(DAT_002087b4 + 0x208614);
+        QtPrivate::RefCount::ref();
+        QString::QString(auStack_40,DAT_002087b8 + 0x20869c);
+        LOG::LOG(&local_30,&local_34,auStack_40);
+        QString::QString(&local_3c,DAT_002087bc + 0x208650);
+        QString::arg
+                  (&local_38,&local_3c,*(int *)(param_1 + 0x50),*(int *)(param_1 + 0x50) >> 0x1f,0,
+                   10,0x20);
+        LOG::error(&local_30,&local_38);
+        QString::~QString(&local_38);
+        QString::~QString(&local_3c);
+        QString::~QString(auStack_2c);
+        QString::~QString(&local_30);
+        QString::~QString(auStack_40);
+        QString::~QString(&local_34);
+        *(undefined4 *)(param_1 + 0x50) = 0;
+        QDateTime::currentDateTime(&local_34);
+        uVar3 = QDateTime::toTime_t(&local_34);
+        *(undefined4 *)(param_1 + 0x54) = uVar3;
+        QDateTime::~QDateTime(&local_34);
+        system((char *)(DAT_002087c0 + 0x2086e8));
+        system((char *)(DAT_002087c4 + 0x2086f4));
+      }
+    }
+  }
+  else {
+    QTimer::stop(*(undefined4 *)(param_1 + 0x20));
+  }
+  QString::~QString(&local_48);
+  return iVar2;
 }
 
 // 0x002087c8  WiFiRunner::refreshConnectionInfo()

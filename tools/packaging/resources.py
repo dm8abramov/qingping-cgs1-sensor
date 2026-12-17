@@ -2,12 +2,14 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
+import json
 import struct
-import tarfile
 import zlib
 
-ROOT = Path(__file__).resolve().parents[1]
-STOCK = 'a39016531620a874668ee322f0e976f48e47943742c54c8a7291b9e830c91abb'
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = json.loads((ROOT / 'stock/manifest.json').read_text())
+STOCK = MANIFEST['sha256']
+DEFAULT_STOCK = ROOT / 'stock/SnowApp'
 # File offsets of the tree, name table and data, followed by verified capacity and count.
 TABLES = {
     '': (0x2aea48, 0x2b0060, 0x2b1ea8, 0x2f56c, 197),
@@ -23,17 +25,9 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def original(source=None):
-    if source:
-        data = Path(source).read_bytes()
-    elif (ROOT / 'backup/SnowApp.stock').is_file():
-        data = (ROOT / 'backup/SnowApp.stock').read_bytes()
-    elif (ROOT / 'local/original/SnowApp').is_file():
-        data = (ROOT / 'local/original/SnowApp').read_bytes()
-    else:
-        with tarfile.open(ROOT / 'backup/files/data.tar') as archive:
-            data = archive.extractfile('./.cg-app-backup/4.1.8_0287.orig').read()
-    require(sha256(data).hexdigest() == STOCK, 'Expected original CGS1 SnowApp 4.1.8_0287')
+def original(source=DEFAULT_STOCK):
+    data = Path(source).read_bytes()
+    require(sha256(data).hexdigest() == STOCK, f'Expected original CGS1 SnowApp {MANIFEST["version"]}')
     return data
 
 
@@ -88,26 +82,9 @@ def compress(blob):
     return struct.pack('>I', len(blob)) + zlib.compress(blob, 9)
 
 
-def resource_source(root, name):
-    path = root / name
-    require(path.is_file() and not path.is_symlink(), 'Missing resource: ' + str(name))
-    blob = path.read_bytes()
-    if name != Path('ScreenSaver/ScreenSaverPage.qml'):
-        return blob
-
-    # The stock Qt tree is full. Inline the local component in the existing loader slot.
-    page = resource_source(root, Path('ScreenSaver/Sunrise/SunrisePage.qml'))
-    imports, separator, body = page.partition(b'\n\n')
-    module = b'import "Sunrise"\n'
-    instance = b'SunrisePage {}'
-    require(separator and body.strip() and all(line in blob.splitlines() for line in imports.splitlines()),
-            'SunrisePage imports must also be present in ScreenSaverPage')
-    require(blob.count(module) == blob.count(instance) == 1, 'Expected one SunrisePage in the loader')
-    return blob.replace(module, b'').replace(instance, body.rstrip())
-
-
-def repack(image, root):
+def repack(image, sources):
     wanted = unpack(image)
+    require(sources.keys() == wanted.keys() - {PRIVATE}, 'Qt resource paths do not match SnowApp')
     modified = []
     data = bytearray(image)
     for prefix, (tree, names, base, size, _) in TABLES.items():
@@ -115,9 +92,9 @@ def repack(image, root):
         changed = []
         for e in entries:
             if e.path == PRIVATE:
-                # Vendor example contains a credential. Preserve it in-place, outside Git.
+                # Keep the vendor MQTT example in the ELF without exporting it to the resource tree.
                 continue
-            blob = resource_source(root, e.path)
+            blob = sources[e.path]
             if blob == wanted[e.path]:
                 continue
             wanted[e.path] = blob

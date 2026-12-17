@@ -1,17 +1,5 @@
 [
   {
-    "va": "0x208584",
-    "before": "b6fdffeb",
-    "after": "0100a0e3",
-    "reason": "WiFiRunner::verifyNetwork — skip checkPing and take the normal success path"
-  },
-  {
-    "va": "0x2bbeac",
-    "before": "e9aa8ce8af81e7bd91e7bb9ce698afe590a6e8bf9ee68ea5",
-    "after": "45787465726e616c2049502070696e6720736b6970706564",
-    "reason": "Replace the network check log label"
-  },
-  {
     "va": "0x24db78",
     "before": "1b01000a",
     "after": "89e7ff0a",
